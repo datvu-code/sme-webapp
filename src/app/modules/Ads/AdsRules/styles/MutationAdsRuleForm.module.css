@@ -1,0 +1,105 @@
+.sectionTitleText {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 24px;
+  margin-bottom: 0 !important;
+}
+
+.sectionTitle {
+  display: flex;
+  align-items: center;
+}
+
+.sectionHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 4px;
+}
+
+.draggingRow {
+  margin: 0 !important;
+  box-sizing: border-box;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.08);
+  background: #fff;
+}
+
+.checkboxContainer {
+  margin-bottom: 12px;
+}
+
+.campaign-status-tag {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 8px;
+  border-radius: 16px;
+  width: fit-content;
+  font-size: 12px;
+}
+
+.custom-radio {
+    display: inline-flex;
+    align-items: center;
+    cursor: pointer;
+    margin: 0;
+    vertical-align: middle;
+}
+
+.custom-radio input {
+    display: none;
+}
+
+.radio-mark {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    border: 2px solid #ccc;
+    position: relative;
+}
+
+.custom-radio input:checked + .radio-mark {
+    border-color: #ff5629;
+}
+
+.custom-radio input:checked + .radio-mark::after {
+    content: "";
+    width: 8px;
+    height: 8px;
+    background: #ff5629;
+    border-radius: 50%;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+/* Disabled + checked */
+.custom-radio input:disabled:checked + .radio-mark {
+    border-color: #bfbfbf;
+}
+
+/* Chấm tròn bên trong khi disabled + checked */
+.custom-radio input:disabled:checked + .radio-mark::after {
+    background: #bfbfbf;
+}
+
+/* Hover vào disabled thì không đổi màu */
+.custom-radio input:disabled + .radio-mark:hover {
+    border-color: #d9d9d9;
+}
+
+/* Cursor cho toàn label khi disabled */
+.custom-radio input:disabled ~ * {
+    cursor: not-allowed;
+}
+
+/* Row bị disabled - màu xám */
+.disabled-row {
+    background-color: #f5f5f5 !important;
+    opacity: 0.7;
+}
+
+.disabled-row td {
+    color: #999 !important;
+}

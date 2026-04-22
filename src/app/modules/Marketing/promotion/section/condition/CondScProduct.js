@@ -1,0 +1,277 @@
+import { useFormikContext } from 'formik'
+import React, { useMemo, useState } from 'react'
+import { useIntl } from 'react-intl'
+import { useToasts } from 'react-toast-notifications'
+import { PROMOTION_SCRIPT, condition_sc_items, get_condition_item_key, min_buy } from '../../promotion-script'
+import { usePromotionScript } from '../../PromotionScript'
+import { formatNumberToCurrency } from '../../../../../../utils'
+import { get_sc_variant_asset } from '../../../../Order/order-gift-giving-rules-create/config'
+import { Checkbox } from '../../../../../../_metronic/_partials/controls'
+import HoverImage from '../../../../../../components/HoverImage'
+import InfoProduct from '../../../../../../components/InfoProduct'
+import AddScProductsModal from '../../../../Order/order-gift-giving-rules-create/component/AddScProductsModal'
+import { MESSAGE_OUT_OF_STOCK } from '../../promotion-helper'
+
+const CondScProduct = () => {
+    const { formatMessage } = useIntl()
+    const { setFieldValue, values, errors } = useFormikContext()
+    const [ids, setIds] = useState([])
+    const [search, setSearch] = useState('');
+    const { scripts } = usePromotionScript()
+    const [showAddProduct, setShowAddProduct] = useState(null);
+    // const [showModalConfirmDeleteCondItem, setShowModalConfirm] = useState(null)
+    const { addToast } = useToasts()
+    const [products, _variants, alreadyAdded] = useMemo(() => {
+        const _products = values[condition_sc_items] || [];
+        const __ = _products?.map(p => p?.productVariants)?.flat()
+        const _alreadyAdded = _products?.map(p => {
+            const variants = (p?.productVariants || [])?.map(v => ({ ...v, _disable: false }))
+            return { ...p, productVariants: variants }
+        })
+        return [_products, __, _alreadyAdded]
+    }, [values[condition_sc_items]])
+
+    const product_search = useMemo(() => {
+        return products?.filter(p => {
+            if (!search) return true;
+            const variants = (p?.productVariants || [])?.filter(variant => {
+                if (!search) return true;
+                return !(!!search &&
+                    !p?.name?.toLowerCase()?.includes(search) &&
+                    !variant?.name?.toLowerCase()?.includes(search) &&
+                    !variant?.sku?.toLowerCase()?.includes(search))
+            });
+            return variants?.length > 0
+        })
+    }, [products, search])
+
+    const isSelectAll = _variants.length > 0 && _variants?.length == ids.length
+    const disable = !!scripts.isEditButDisable;
+    const onDeleteItems = (variantIds = []) => {
+        if (!!variantIds?.length && !disable) {
+            const _products = products?.map(_p => {
+                const list_variants = _p?.productVariants?.filter(_v => !variantIds?.includes(_v?.id))
+                if (!!list_variants?.length)
+                    return { ..._p, productVariants: list_variants } // xoá hàng hoá
+                else return null; // xoá hết hàng hoá rồi thì xoá cả sản phẩm luôn
+            })?.filter(_ => !!_)
+            setFieldValue(condition_sc_items, _products)
+        }
+    }
+
+    const onChangeMinBuy = (variant, value) => {
+        if (value > 0 && !scripts.isEditButDisable) {
+            setFieldValue("__changed__", true)
+            variant[min_buy] = value;
+            setFieldValue(condition_sc_items, [...products]) // đang xử lý theo tham chiếu nên viết như này vẫn đũng
+        }
+    }
+
+    return <div className="mt-4">
+        {!!values[PROMOTION_SCRIPT.cond_product_type] &&
+            <>
+                <div className='row justify-content-between'>
+                    <div className="input-icon col-6">
+                        <input
+                            type="text"
+                            className="form-control"
+                            placeholder={formatMessage({ defaultMessage: "Tên sản phẩm/SKU" })}
+                            style={{ height: 37, borderRadius: 6, paddingLeft: "50px" }}
+                            onBlur={(e) => {
+                                setSearch(e.target.value?.toLowerCase());
+                            }}
+                            onKeyDown={(e) => {
+                                if (e.keyCode == 13) {
+                                    setSearch(e.target.value?.toLowerCase());
+                                }
+                            }}
+                        />
+                        <span>
+                            <i className="flaticon2-search-1 icon-md ml-6"></i>
+                        </span>
+                    </div>
+                    <div className='col-6 d-flex justify-content-end'>
+                        <button
+                            className="btn btn-primary btn-elevate"
+                            onClick={(e) => {
+                                e.preventDefault();
+                                if (!values[PROMOTION_SCRIPT.cond_store]?.[0]?.value || !values[PROMOTION_SCRIPT.cond_store_enable]) {
+                                    addToast(formatMessage({ defaultMessage: "Vui lòng chọn gian hàng trước" }), { appearance: "error" })
+                                    return;
+                                }
+                                setShowAddProduct(values[PROMOTION_SCRIPT.cond_store]?.[0]?.value)
+                            }}
+                            disabled={disable}
+                        >
+                            {formatMessage({ defaultMessage: "Thêm sản phẩm" })}
+                        </button>
+                    </div>
+                </div>
+
+                <div className='d-flex align-items-center mt-3'>
+                    <div className="mr-4 text-primary" style={{ fontSize: 14, width: 96 }}>
+                        {formatMessage({ defaultMessage: "Đã chọn:" })} {ids?.length}
+                    </div>
+                    <button className="btn btn-primary btn-elevate" disabled={ids.length == 0 || disable} onClick={() => {
+                        // if (!!scripts.isEdit) {
+                        //     setShowModalConfirm({ action: 'delete_cond_item', ids: ids, isAll: true })
+                        //     return
+                        // }
+                        setIds([])
+                        onDeleteItems(ids)
+                    }}>
+                        {formatMessage({ defaultMessage: "Xoá hàng loạt" })}
+                    </button>
+                </div>
+                <table className="table table-borderless product-list table-vertical-center mt-3">
+                    <thead style={{ background: '#F3F6F9', fontWeight: 'bold', fontSize: '14px', borderBottom: '1px solid gray', borderLeft: '1px solid #d9d9d9' }}>
+                        <tr className="font-size-lg">
+                            <th style={{ fontSize: '14px' }} width="40%">
+                                <div className='d-flex'>
+                                    <Checkbox
+                                        size='checkbox-md'
+                                        inputProps={{
+                                            'aria-label': 'checkbox',
+                                        }}
+                                        isSelected={isSelectAll}
+                                        onChange={(e) => {
+                                            if (isSelectAll) {
+                                                setIds([])
+                                            } else {
+                                                setIds(products?.map(p => p?.productVariants)?.flat()?.map(v => v?.id))
+                                            }
+                                        }}
+                                        disabled={disable}
+                                    />
+                                    <span>{formatMessage({ defaultMessage: 'Thông tin hàng hoá' })}</span>
+                                </div>
+                            </th>
+                            <th style={{ fontSize: '14px', textAlign: 'center' }} width="15%">{formatMessage({ defaultMessage: 'Giá niêm yết' })}</th>
+                            <th style={{ fontSize: '14px', textAlign: 'center' }} width="15%">{formatMessage({ defaultMessage: 'Có sẵn' })}</th>
+                            <th style={{ fontSize: '14px', textAlign: 'center' }} width="20%">{formatMessage({ defaultMessage: 'Số lượng mua tối thiểu' })}</th>
+                            <th style={{ fontSize: '14px', textAlign: 'center' }} width="10%">{formatMessage({ defaultMessage: 'Thao tác' })}</th>
+                        </tr>
+                    </thead>
+                    <tbody style={{ minHeight: "100px", position: "relative" }}>
+                        {!product_search?.length ? <tr style={{ height: "100px" }}>
+                            <span style={{ position: "absolute", lineHeight: "100px", textAlign: "center", width: "100%" }}>
+                                {formatMessage({ defaultMessage: "Chưa có hàng hoá nào" })}
+                            </span>
+                        </tr> :
+                            product_search.map((p, idx) => {
+                                const variants = p?.productVariants || [];
+                                return <>
+                                    {variants?.map((variant, _idx) => {
+                                        const imgAssets = get_sc_variant_asset(p, variant)
+                                        return <tr key={_idx}>
+                                            <td>
+                                                <div style={{ verticalAlign: 'top', display: 'flex', flexDirection: 'row' }}>
+                                                    <Checkbox
+                                                        size='checkbox-md'
+                                                        inputProps={{ 'aria-label': 'checkbox', }}
+                                                        isSelected={ids.includes(variant?.id)}
+                                                        onChange={(e) => {
+                                                            if (e.target.checked) {
+                                                                setIds([...ids, variant?.id])
+                                                            }
+                                                            else {
+                                                                setIds(ids?.filter(i => i != variant?.id))
+                                                            }
+                                                        }}
+                                                        disabled={disable}
+                                                    />
+                                                    <div style={{
+                                                        backgroundColor: '#F7F7FA',
+                                                        width: 68, height: 68,
+                                                        borderRadius: 8,
+                                                        overflow: 'hidden',
+                                                        minWidth: 68
+                                                    }} className='mr-6' >
+                                                        {!!imgAssets && <HoverImage placement="right" defaultSize={{ width: 68, height: 68 }} size={{ width: 320, height: 320 }} url={imgAssets?.sme_url} />}
+                                                    </div>
+                                                    <div className='w-100'>
+                                                        <InfoProduct name={p?.name} sku={variant?.sku} productOrder />
+                                                        {variant?.name != p?.name && <div className='font-weight-normal text-secondary-custom' >{variant?.name?.replaceAll(' + ', ' - ')}</div>}
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <p className='m-0 text-center'><b>{typeof variant.price == 'number' ? formatNumberToCurrency(variant.price) + ' đ' : '--'}</b></p>
+                                            </td>
+                                            <td className='text-center'>
+                                                {variant?.sellable_stock || 0}
+                                            </td>
+                                            <td>
+                                                <div className='d-flex' style={{ borderRadius: 6, border: "1px solid #e5e5ea", width: "fit-content", margin: "0 auto", height: "40px" }}>
+                                                    <div style={{ width: "32px", background: "#E9ECEF", textAlign: "center", lineHeight: "40px", cursor: "pointer" }}
+                                                        onClick={() => {
+                                                            onChangeMinBuy(variant, variant?.[min_buy] - 1)
+                                                        }}>-</div>
+                                                    <input type='number' style={{ border: "none", width: "100px", textAlign: "center" }} min={1} className='hide-spin-button'
+                                                        value={variant?.[min_buy]}
+                                                        disabled={disable}
+                                                        onChange={(e) => {
+                                                            onChangeMinBuy(variant, +e.currentTarget.value)
+                                                        }} />
+                                                    <div style={{ width: "32px", background: "#E9ECEF", textAlign: "center", lineHeight: "40px", cursor: "pointer" }}
+                                                        onClick={() => {
+                                                            onChangeMinBuy(variant, variant?.[min_buy] + 1)
+                                                        }}>+</div>
+                                                </div>
+                                                {variant?.[min_buy] > variant?.sellable_stock && <div className='text-primary text-center' style={{ fontSize: 12 }}>{MESSAGE_OUT_OF_STOCK}</div>}
+                                            </td>
+                                            <td className='text-center'>
+                                                <button style={{ backgroundColor: 'transparent' }}
+                                                    disabled={disable}
+                                                    onClick={(e) => {
+                                                        e.preventDefault()
+                                                        // if (!!scripts.isEdit) {
+                                                        //     setShowModalConfirm({ action: 'delete_cond_item', ids: [variant?.id], isAll: false })
+                                                        //     return;
+                                                        // }
+                                                        onDeleteItems([variant?.id])
+                                                    }}>
+                                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" className="bi bi-trash-fill cursor-pointer" viewBox="0 0 16 16">
+                                                        <path d="M2.5 1a1 1 0 0 0-1 1v1a1 1 0 0 0 1 1H3v9a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2V4h.5a1 1 0 0 0 1-1V2a1 1 0 0 0-1-1H10a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1zm3 4a.5.5 0 0 1 .5.5v7a.5.5 0 0 1-1 0v-7a.5.5 0 0 1 .5-.5M8 5a.5.5 0 0 1 .5.5v7a.5.5 0 0 1-1 0v-7A.5.5 0 0 1 8 5m3 .5v7a.5.5 0 0 1-1 0v-7a.5.5 0 0 1 1 0" />
+                                                    </svg>
+                                                </button>
+                                            </td>
+                                        </tr>
+                                    })}
+                                </>
+                            })}
+                    </tbody>
+                </table>
+
+                {showAddProduct && <AddScProductsModal
+                    alreadyAdded={alreadyAdded}
+                    store_id={showAddProduct}
+                    onHide={() => setShowAddProduct(false)}
+                    onAddVariants={products => {
+                        const _products = products?.map(p => {
+                            const productAdded = alreadyAdded.find(_ => _?.id == p?.id)
+                            const vrs = p?.productVariants?.map(v => {
+                                const added = productAdded?.productVariants.find(_ => _?.id == v?.id)
+                                return { ...v, ...(!!added ? { [min_buy]: added?.[min_buy] } : { [min_buy]: 1 }) }
+                            })
+                            return { ...p, productVariants: vrs }
+                        })
+                        setFieldValue("__changed__", true)
+                        setFieldValue(condition_sc_items, _products)
+                    }}
+                />}
+                {/* {showModalConfirmDeleteCondItem && <ModalConformAction action={showModalConfirmDeleteCondItem} onHide={(e) => {
+                    if (e) {
+                        if (!!showModalConfirmDeleteCondItem?.isAll)
+                            setIds([])
+                        onDeleteItems(showModalConfirmDeleteCondItem?.ids)
+                    }
+                    setShowModalConfirm(null)
+                }} />} */}
+            </>
+        }
+
+    </div>
+}
+
+export default CondScProduct

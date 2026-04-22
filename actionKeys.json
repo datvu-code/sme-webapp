@@ -1,0 +1,2347 @@
+[
+    {
+        "key": "customer_service_auto_reply_rating",
+        "router": "/customer-service/auto-reply-rating",
+        "actions": [
+            "sc_stores",
+            "op_connector_channels",
+            "scGetSetupAutomaticReplies",
+            "scGetAutoReplyTemplate",
+            "scDeleteTemplateReply",
+            "scGetAutoReplyTemplate"
+        ],
+        "name": "Thêm/Cập nhật mẫu đánh giá",
+        "group_code": "customer_config_rate",
+        "group_name": "Cài đặt trả lời đánh giá",
+        "cate_code": "customer_service",
+        "cate_name": "Chăm sóc khách hàng"
+    },
+    {
+        "key": "customer_service_auto_reply_rating_setting",
+        "router": "/customer-service/auto-reply-rating",
+        "actions": [
+            "scUpdateMapTemplateInStore",
+            "scGetSetupAutomaticReplies",
+            "scGetAutoReplyTemplate",
+            "scSaveReplyTemplate"
+        ],
+        "name": "Cài đặt đánh giá tự động",
+        "group_code": "customer_config_rate",
+        "group_name": "Cài đặt trả lời đánh giá",
+        "cate_code": "customer_service",
+        "cate_name": "Chăm sóc khách hàng"
+    },
+    {
+        "key": "customer_service_customer_info_view",
+        "router": "/customer-service/customer-info",
+        "actions": [
+            "crmGetCustomers",
+            "crmFindCustomer",
+            "sc_stores",
+            "op_connector_channels",
+            "crmGetChannelCode",
+            "crmGetProvince",
+            "crmGetDistrict",
+            "crmGetTag",
+            "crmProductByCustomer",
+            "sme_catalog_product_variant",
+            "sme_catalog_product_variant_aggregate",
+            "crmRatingByCustomer",
+            "scGetSmeProductByListId",
+            "crmRecipientAddressByCustomer",
+            "crmGetOptionSupport",
+            "crmSupportByCustomer",
+            "crmOrderByCustomer",
+            "crmReturnOrderByCustomer"
+        ],
+        "name": "Xem danh sách khách hàng",
+        "group_code": "customer_info",
+        "group_name": "Thông tin khách hàng",
+        "cate_code": "customer_service",
+        "cate_name": "Chăm sóc khách hàng"
+    },
+    {
+        "key": "customer_service_customer_info_update",
+        "router": "/customer-service/customer-info",
+        "actions": [
+            "crmDeleteCustomer",
+            "crmGetCustomers",
+            "crmUpdateCustomer",
+            "crmSaveCustomerTags",
+            "crmFindCustomer",
+            "crmUpdateCustomer",
+            "crmRecipientAddressByCustomer",
+            "crmUpdateCustomerRecipientAddress",
+            "crmUpdateSupport",
+            "crmSupportByCustomer",
+            "crmGetTag",
+            "crmDeleteSupport"
+        ],
+        "name": "Cập nhật thông tin khách hàng",
+        "group_code": "customer_info",
+        "group_name": "Thông tin khách hàng",
+        "cate_code": "customer_service",
+        "cate_name": "Chăm sóc khách hàng"
+    },
+    {
+        "key": "customer_service_customer_info_create",
+        "router": "",
+        "actions": [
+            "crmGetCustomers",
+            "crmCreateCustomer",
+            "crmImportCustomer",
+            "crmCreateSupport",
+            "crmSupportByCustomer"
+        ],
+        "name": "Thêm khách hàng",
+        "group_code": "customer_info",
+        "group_name": "Thông tin khách hàng",
+        "cate_code": "customer_service",
+        "cate_name": "Chăm sóc khách hàng"
+    },
+    {
+        "key": "customer_service_customer_info_export",
+        "router": "",
+        "actions": [
+            "crmGetJobTrackingExport",
+            "crmGetTag",
+            "sc_stores",
+            "op_connector_channels",
+            "crmRetryExportCustomer",
+            "crmExportCustomerAggregate",
+            "crmExportCustomer"
+        ],
+        "name": "Xuất file khách hàng",
+        "group_code": "customer_info",
+        "group_name": "Thông tin khách hàng",
+        "cate_code": "customer_service",
+        "cate_name": "Chăm sóc khách hàng"
+    },
+    {
+        "key": "customer_service_chat",
+        "router": "",
+        "actions": [
+            "op_connector_channels",
+            "sc_conversation_stores",
+            "conversationLabelList",
+            "conversationList",
+            "messageList",
+            "crmFindCustomer",
+            "chatTplMessageEnableSuggest",
+            "sme_catalog_inventory_items",
+            "sme_catalog_inventory_items_aggregate",
+            "crmSearchRecipientAddressByCustomer",
+            "scGetSmeProductByListId",
+            "conversationMarkRead",
+            "scGetOrders",
+            "ScGetSmeProducts",
+            "chatTplMessageGroups",
+            "scProductReLoad"
+        ],
+        "name": "Xem danh sách trò chuyện",
+        "group_code": "customer_chat",
+        "group_name": "Trò chuyện",
+        "cate_code": "customer_service",
+        "cate_name": "Chăm sóc khách hàng"
+    },
+    {
+        "key": "customer_service_customer_tags_update",
+        "router": "",
+        "actions": [
+            "crmSaveCustomerTags",
+            "crmFindCustomer",
+            "crmGetCustomers",
+            "crmGetTag"
+        ],
+        "name": "Cập nhật tag hàng loạt",
+        "group_code": "customer_info",
+        "group_name": "Thông tin khách hàng",
+        "cate_code": "customer_service",
+        "cate_name": "Chăm sóc khách hàng"
+    },
+    {
+        "key": "customer_service_rating_view",
+        "router": "/customer-service/manage-rating",
+        "actions": [
+            "sc_stores",
+            "op_connector_channels",
+            "scCommentAggregate",
+            "scGetComments"
+        ],
+        "name": "Xem danh sách đánh giá (bao gồm Tải lại)",
+        "group_code": "customer_info",
+        "group_name": "Thông tin khách hàng",
+        "cate_code": "customer_service",
+        "cate_name": "Chăm sóc khách hàng"
+    },
+    {
+        "key": "customer_service_rating_update",
+        "router": "/customer-service/manage-rating",
+        "actions": [
+            "scLoadRatingCommentById",
+            "scGetComments",
+            "scRetryReplyComments",
+            "scReplyComments"
+        ],
+        "name": "Trả lời đánh giá",
+        "group_code": "customer_info",
+        "group_name": "Thông tin khách hàng",
+        "cate_code": "customer_service",
+        "cate_name": "Chăm sóc khách hàng"
+    },
+    {
+        "key": "finance_cost_period_view",
+        "router": "/finance/cost",
+        "actions": [
+            "getCostPeriodType",
+            "op_connector_channels",
+            "sc_stores",
+            "list_cost_period"
+        ],
+        "name": "Xem danh sách chi phí",
+        "group_code": "finance_cost",
+        "group_name": "Chi phí",
+        "cate_code": "finance_service",
+        "cate_name": "Tài chính"
+    },
+    {
+        "key": "finance_cost_period_crud",
+        "router": "/finance/cost",
+        "actions": [
+            "cfDeleteCostPeriod",
+            "list_cost_period",
+            "cfCreateCostPeriod",
+            "cfUpdateCostPeriod"
+        ],
+        "name": "Thêm /Cập nhật/Sao chép chi phí",
+        "group_code": "finance_cost",
+        "group_name": "Chi phí",
+        "cate_code": "finance_service",
+        "cate_name": "Tài chính"
+    },
+    {
+        "key": "finance_detail_order_view",
+        "router": "/finance/:id",
+        "actions": [
+            "detailFinanceOrder",
+            "sc_stores",
+            "op_connector_channels",
+            "sme_warehouses",
+            "sme_catalog_product_variant",
+            "sme_catalog_product_variant_aggregate"
+        ],
+        "name": "Xem chi tiết đơn bán hàng",
+        "group_code": "finance_sell",
+        "group_name": "Bán hàng",
+        "cate_code": "finance_service",
+        "cate_name": "Tài chính"
+    },
+    {
+        "key": "finance_order_manage_view",
+        "router": "/finance/manage-finance-order",
+        "actions": [
+            "sc_stores",
+            "op_connector_channels",
+            "getListFinanceOrder",
+            "cfGetTemplateExport",
+            "cfExportFinanceOrderAggregate",
+            "getListFinanceOrderPaymentMethod",
+            "reloadFinanceOrderCostPrice",
+            "cfGetJobTrackingExport",
+            "cfExportFinanceOrder"
+        ],
+        "name": "Xem danh sách bán hàng",
+        "group_code": "finance_sell",
+        "group_name": "Bán hàng",
+        "cate_code": "finance_service",
+        "cate_name": "Tài chính"
+    },
+    {
+        "key": "finance_order_manage_export",
+        "router": "/finance/manage-finance-order",
+        "actions": [
+            "createMultipleInvoice",
+            "sc_stores",
+            "op_connector_channels"
+        ],
+        "name": "Xuất hoá đơn",
+        "group_code": "finance_sell",
+        "group_name": "Bán hàng",
+        "cate_code": "finance_service",
+        "cate_name": "Tài chính"
+    },
+    {
+        "key": "finance_order_cost_price_process",
+        "router": "/finance/manage-finance-order",
+        "actions": [
+            "reloadFinanceOrderCostPrice",
+            "getListFinanceOrder",
+            "processFinanceOrderLowPrice"
+        ],
+        "name": "Xem và thao tác về giá vốn tại màn đơn bán hàng",
+        "group_code": "finance_sell",
+        "group_name": "Bán hàng",
+        "cate_code": "finance_service",
+        "cate_name": "Tài chính"
+    },
+    {
+        "key": "finance_order_vat_rate_reload",
+        "router": "/finance/manage-finance-order",
+        "actions": ["reloadFinanceOrderVatRate", "getListFinanceOrder"],
+        "name": "Màn danh sách - Cập nhật VAT",
+        "group_code": "finance_sell",
+        "group_name": "Bán hàng",
+        "cate_code": "finance_service",
+        "cate_name": "Tài chính"
+    },
+    {
+        "key": "finance_cost_price_manage_view",
+        "router": "/finance/manage-cost-price",
+        "actions": [
+            "scHandleSmeProductDeleted",
+            "scGetProductVariantLinked",
+            "sc_product",
+            "sc_stores",
+            "op_connector_channels",
+            "sme_catalog_product_tags",
+            "sme_catalog_product",
+            "sme_catalog_product_aggregate"
+        ],
+        "name": "Xem danh sách Giá vốn",
+        "group_code": "finance_cost_vat",
+        "group_name": "Giá vốn và VAT",
+        "cate_code": "finance_service",
+        "cate_name": "Tài chính"
+    },
+    {
+        "key": "finance_update_price_vat",
+        "router": "/finance/update-cost-price-vat",
+        "actions": [
+            "userUpdateProductPrice",
+            "sme_catalog_product",
+            "sme_catalog_product_aggregate"
+        ],
+        "name": "Sửa giá và VAT",
+        "group_code": "finance_cost_vat",
+        "group_name": "Giá vốn và VAT",
+        "cate_code": "finance_service",
+        "cate_name": "Tài chính"
+    },
+    {
+        "key": "finance_settlement_order_view",
+        "router": "/finance/payment-reconciliation",
+        "actions": [
+            "sc_stores",
+            "op_connector_channels",
+            "summarySettlementOrder",
+            "getListSettlementOrder",
+            "reloadSettlement"
+        ],
+        "name": "Danh sách đối soát",
+        "group_code": "finance_settlement",
+        "group_name": "Đối soát",
+        "cate_code": "finance_service",
+        "cate_name": "Tài chính"
+    },
+    {
+        "key": "finance_settlement_order_export",
+        "router": "/finance/trading-report",
+        "actions": [
+            "sc_stores",
+            "op_connector_channels",
+            "cfExportSettlementAggregate",
+            "cfExportOrderSettlement"
+        ],
+        "name": "Xuất file",
+        "group_code": "finance_settlement",
+        "group_name": "Đối soát",
+        "cate_code": "finance_service",
+        "cate_name": "Tài chính"
+    },
+    {
+        "key": "finance_settlement_order_import",
+        "router": "",
+        "actions": ["cfImportDataSettlement", "getListSettlementOrder"],
+        "name": "Nhập file đối soát",
+        "group_code": "finance_settlement",
+        "group_name": "Đối soát",
+        "cate_code": "finance_service",
+        "cate_name": "Tài chính"
+    },
+    {
+        "key": "finance_settlement_order_confirm",
+        "router": "/finance/payment-reconciliation",
+        "actions": ["cfConfirmSettlementProcessed", "getListSettlementOrder"],
+        "name": "Quyết toán đối soát đơn thủ công",
+        "group_code": "finance_settlement",
+        "group_name": "Đối soát",
+        "cate_code": "finance_service",
+        "cate_name": "Tài chính"
+    },
+    {
+        "key": "finance_dialog_process",
+        "router": "",
+        "actions": ["processSettlement"],
+        "name": "Xử lý đối soát bất thường",
+        "group_code": "finance_settlement",
+        "group_name": "Đối soát",
+        "cate_code": "finance_service",
+        "cate_name": "Tài chính"
+    },
+    {
+        "key": "finance_trading_report_view",
+        "router": "/finance/trading-report",
+        "actions": [
+            "op_connector_channels",
+            "sc_stores",
+            "CfGetFinancePlatformDashboardTable",
+            "getFinanceDashboardChart",
+            "getFinanceDashboardTable",
+            "cfGetChartFinancePlatform"
+        ],
+        "name": "Báo cáo kinh doanh",
+        "group_code": "trading_report",
+        "group_name": "Báo cáo kinh doanh",
+        "cate_code": "finance_service",
+        "cate_name": "Tài chính"
+    },
+    {
+        "key": "finance_trading_report_export",
+        "router": "/finance/trading-report",
+        "actions": ["cfExportFinanceReport", "cfExportFinanceReport"],
+        "name": "Xuất file báo cáo kinh doanh",
+        "group_code": "trading_report",
+        "group_name": "Báo cáo kinh doanh",
+        "cate_code": "finance_service",
+        "cate_name": "Tài chính"
+    },
+    {
+        "key": "frame_image_edit",
+        "router": "/frame-image/editor/:id",
+        "actions": [
+            "sme_catalog_photo_frames_by_pk",
+            "update_sme_catalog_photo_frames_by_pk",
+            "sme_catalog_photo_library",
+            "sme_catalog_photo_library_aggregate",
+            "sme_catalog_photo_library_category",
+            "insert_sme_catalog_photo_library",
+            "delete_sme_catalog_photo_library_by_pk"
+        ],
+        "name": "Chỉnh sửa khung ảnh sản phẩm",
+        "group_code": "frame_image",
+        "group_name": "Quản lý khung ảnh sản phẩm",
+        "cate_code": "frame_image__service",
+        "cate_name": "Quản lý khung ảnh mẫu"
+    },
+    {
+        "key": "frame_image_view",
+        "router": "/frame-image/list",
+        "actions": [
+            "sme_catalog_photo_frames",
+            "sme_catalog_photo_frames_aggregate",
+            "getSummaryScheduledFrame",
+            "sc_stores"
+        ],
+        "name": "Danh sách khung ảnh",
+        "group_code": "frame_image",
+        "group_name": "Quản lý khung ảnh sản phẩm",
+        "cate_code": "frame_image__service",
+        "cate_name": "Quản lý khung ảnh mẫu"
+    },
+    {
+        "key": "frame_image_action",
+        "router": "",
+        "actions": [
+            "userDeleteProductFrames",
+            "sme_catalog_photo_frames",
+            "insert_sme_catalog_photo_frames",
+            "sme_catalog_photo_frames_aggregate"
+        ],
+        "name": "Các thao tác màn danh sách khung ảnh",
+        "group_code": "frame_image",
+        "group_name": "Quản lý khung ảnh sản phẩm",
+        "cate_code": "frame_image__service",
+        "cate_name": "Quản lý khung ảnh mẫu"
+    },
+    {
+        "key": "frame_schedule_create",
+        "router": "/frame-image/scheduled-frame-create",
+        "actions": [
+            "sc_stores",
+            "op_connector_channels",
+            "scheduledAssetFrameSave",
+            "scheduledAssetFrameCheckDuplicate",
+            "ScGetSmeProducts",
+            "ScTags",
+            "sme_catalog_photo_frames_by_pk"
+        ],
+        "name": "Thêm khung ảnh sản phẩm",
+        "group_code": "frame_image",
+        "group_name": "Quản lý khung ảnh sản phẩm",
+        "cate_code": "frame_image__service",
+        "cate_name": "Quản lý khung ảnh mẫu"
+    },
+    {
+        "key": "frame_schedule_view",
+        "router": "/frame-image/scheduled-frame",
+        "actions": [
+            "sc_stores",
+            "op_connector_channels",
+            "getListScheduledFrame",
+            "getSummaryScheduledFrame",
+            "sme_catalog_photo_frames",
+            "sme_catalog_photo_frames_aggregate"
+        ],
+        "name": "Lập lịch áp khung",
+        "group_code": "frame_image",
+        "group_name": "Quản lý khung ảnh sản phẩm",
+        "cate_code": "frame_image__service",
+        "cate_name": "Quản lý khung ảnh mẫu"
+    },
+    {
+        "key": "frame_schedule_action",
+        "router": "",
+        "actions": [
+            "scheduledAssetFrameFinish",
+            "scheduledAssetFrameDelete",
+            "scheduledAssetFrameRetry",
+            "getListScheduledFrame",
+            "getSummaryScheduledFrame"
+        ],
+        "name": "Các thao tác lịch áp khung",
+        "group_code": "frame_image",
+        "group_name": "Quản lý khung ảnh sản phẩm",
+        "cate_code": "frame_image__service",
+        "cate_name": "Quản lý khung ảnh mẫu"
+    },
+    {
+        "key": "product_inventory_view",
+        "router": "/products/inventory/list",
+        "actions": [
+            "sme_inventory_checklist_tags",
+            "sme_warehouses",
+            "sme_inventory_checklists",
+            "sme_inventory_checklists_aggregate"
+        ],
+        "name": "Danh sách phiếu kiểm kho",
+        "group_code": "product_inventory",
+        "group_name": "Kiểm kho",
+        "cate_code": "product_service",
+        "cate_name": "Quản lý kho"
+    },
+    {
+        "key": "product_inventory_action",
+        "router": "",
+        "actions": [
+            "inventoryChecklistDelete",
+            "sme_inventory_checklists",
+            "inventoryChecklistUpdateStatus",
+            "sme_inventory_checklist_tags",
+            "sme_warehouses",
+            "sme_inventory_checklist_tag_mapping",
+            "sme_inventory_checklists_by_pk",
+            "sme_catalog_inventory_items",
+            "sme_catalog_inventory_items_aggregate",
+            "inventoryChecklistAddProductFromManual",
+            "inventoryChecklistAddProductFromFilter",
+            "inventoryChecklistCreate"
+        ],
+        "name": "Kiểm kho",
+        "group_code": "product_inventory",
+        "group_name": "Kiểm kho",
+        "cate_code": "product_service",
+        "cate_name": "Quản lý kho"
+    },
+    {
+        "key": "product_inventory_detail",
+        "router": "",
+        "actions": [
+            "sme_catalog_inventory_items",
+            "sme_catalog_inventory_items_aggregate",
+            "inventoryChecklistGetTemplate",
+            "sme_inventory_checklist_items_aggregate",
+            "sme_inventory_checklist_items",
+            "sme_inventory_checklists_by_pk",
+            "sme_warehouses",
+            "sme_inventory_checklist_tag_mapping"
+        ],
+        "name": "Chi tiết phiếu kiếm kho",
+        "group_code": "product_inventory",
+        "group_name": "Kiểm kho",
+        "cate_code": "product_service",
+        "cate_name": "Quản lý kho"
+    },
+    {
+        "key": "product_inventory_approve",
+        "router": "",
+        "actions": [
+            "inventoryChecklistCompleteFromManual",
+            "inventoryChecklistGetTemplate",
+            "sme_inventory_checklist_items"
+        ],
+        "name": "Duyệt phiếu kiếm kho",
+        "group_code": "product_inventory",
+        "group_name": "Kiểm kho",
+        "cate_code": "product_service",
+        "cate_name": "Quản lý kho"
+    },
+    {
+        "key": "marketing_list_view",
+        "router": "/marketing/sale-list",
+        "actions": [
+            "sc_stores",
+            "mktListCampaign",
+            "mktCampaignAggregate",
+            "op_connector_channels",
+            "mktFindCampaign",
+            "scGetProductVariantByIds",
+            "scGetProductVariants"
+        ],
+        "name": "Danh sách chương trình khuyến mại",
+        "group_code": "marketing_campaign",
+        "group_name": "Chương trình khuyến mãi sàn",
+        "cate_code": "marketing_service",
+        "cate_name": "E - Marketing"
+    },
+    {
+        "key": "marketing_list_update",
+        "router": "/marketing/sale-list",
+        "actions": [
+            "mktDeleteCampaign",
+            "mktListCampaign",
+            "mktCampaignAggregate",
+            "mktEndCampaign",
+            "mktFindCampaign",
+            "mktRetryCampaignItem",
+            "mktSaveCampaign",
+            "scGetProductVariantByIds"
+        ],
+        "name": "Thao tác chương trình",
+        "group_code": "marketing_campaign",
+        "group_name": "Chương trình khuyến mãi sàn",
+        "cate_code": "marketing_service",
+        "cate_name": "E - Marketing"
+    },
+    {
+        "key": "marketing_list_approved",
+        "router": "/marketing/sale-list",
+        "actions": [
+            "mktApprovedCampaign",
+            "mktListCampaign",
+            "mktCampaignAggregate",
+            "mktSaveCampaign"
+        ],
+        "name": "Duyệt chương trình",
+        "group_code": "marketing_campaign",
+        "group_name": "Chương trình khuyến mãi sàn",
+        "cate_code": "marketing_service",
+        "cate_name": "E - Marketing"
+    },
+    {
+        "key": "order_detail_view",
+        "router": "/orders/:id",
+        "action": [
+            "findOrderDetail",
+            "sc_stores",
+            "op_connector_channels",
+            "sme_catalog_product_variant",
+            "sme_catalog_product_variant_aggregate",
+            "scGetWarehouses",
+            "sme_warehouses",
+            "detailFinanceOrder",
+            "warehouse_bills",
+            "warehouse_bills_aggregate",
+            "scGetProduct",
+            "sme_catalog_product_variant_by_pk",
+            "sc_product_variant"
+        ],
+        "name": "Xem chi tiết đơn hàng",
+        "group_code": "order_detail",
+        "group_name": "Chi tiết đơn",
+        "cate_code": "order_service",
+        "cate_name": "Quản lý đơn hàng"
+    },
+    {
+        "key": "order_detail_add_gift",
+        "router": "",
+        "action": [
+            "sme_catalog_inventory_items",
+            "sme_catalog_inventory_items_aggregate",
+            "coAddItemGiftOrder",
+            "findOrderDetail"
+        ],
+        "name": "Thêm quà tặng",
+        "group_code": "order_detail",
+        "group_name": "Chi tiết đơn",
+        "cate_code": "order_service",
+        "cate_name": "Quản lý đơn hàng"
+    },
+    {
+        "key": "order_detail_product_connect_to_order",
+        "router": "",
+        "action": [
+            "sme_catalog_product_variant",
+            "coLinkSmeProductOrder",
+            "findOrderDetail",
+            "coLinkComboItem"
+        ],
+        "name": "Liên kết đơn hàng với sản phẩm kho",
+        "group_code": "order_detail",
+        "group_name": "Chi tiết đơn",
+        "cate_code": "order_service",
+        "cate_name": "Quản lý đơn hàng"
+    },
+    {
+        "key": "order_detail_provider_outbound_cancel",
+        "router": "/orders/:id",
+        "action": ["orderCancelProviderOutbound", "findOrderDetail"],
+        "name": "Huỷ OR",
+        "group_code": "order_detail",
+        "group_name": "Chi tiết đơn",
+        "cate_code": "order_service",
+        "cate_name": "Quản lý đơn hàng"
+    },
+    {
+        "key": "order_detail_provider_outbound_recreate",
+        "router": "/orders/:id",
+        "action": ["recreateProviderOutbound", "findOrderDetail"],
+        "name": "Đẩy lại đơn (đối với gian dùng fulfillment Provider)",
+        "group_code": "order_detail",
+        "group_name": "Chi tiết đơn",
+        "cate_code": "order_service",
+        "cate_name": "Quản lý đơn hàng"
+    },
+    {
+        "key": "order_detail_auto_select_sme_warehouse",
+        "router": "/orders/:id",
+        "action": [
+            "coAutoSelectSmeWarehouseByPackage",
+            "sme_warehouses",
+            "findOrderDetail"
+        ],
+        "name": "Điều phối đơn hàng",
+        "group_code": "order_detail",
+        "group_name": "Chi tiết đơn",
+        "cate_code": "order_service",
+        "cate_name": "Quản lý đơn hàng"
+    },
+    {
+        "key": "order_detail_create_logistic_order",
+        "router": "/orders/:id",
+        "action": ["coCreateLogisticOrder"],
+        "name": "Đẩy đơn qua ĐVVC",
+        "group_code": "order_detail",
+        "group_name": "Chi tiết đơn",
+        "cate_code": "order_service",
+        "cate_name": "Quản lý đơn hàng"
+    },
+    {
+        "key": "order_list_batch_view",
+        "router": "/orders/list-batch",
+        "actions": [
+            "scGetWarehouses",
+            "scGetPackages",
+            "scPackageAggregate",
+            "sc_stores",
+            "op_connector_channels",
+            "coGetSmeWarehousesFromListPackage",
+            "coGetShippingCarrierFromListPackage",
+            "coGetStoreFromListPackage",
+            "sme_warehouses",
+            "listOrderCheckingQuantity"
+        ],
+        "name": "Xem danh sách đơn xử lý hàng loạt",
+        "group_code": "order_multiple",
+        "group_name": "Xử lý hàng loạt",
+        "cate_code": "order_service",
+        "cate_name": "Quản lý đơn hàng"
+    },
+    {
+        "key": "order_list_batch_order_prepare_multiple",
+        "router": "",
+        "actions": [
+            "coPreparePackage",
+            "scGetPackages",
+            "scPackageAggregate",
+            "coGetPrepareParamViaFilter"
+        ],
+        "name": "Chuẩn bị hàng hàng loạt",
+        "group_code": "order_multiple",
+        "group_name": "Xử lý hàng loạt",
+        "cate_code": "order_service",
+        "cate_name": "Quản lý đơn hàng"
+    },
+    {
+        "key": "order_list_batch_ticket_print_multiple",
+        "router": "",
+        "actions": [
+            "coPrintShipmentPackage",
+            "scGetPackages",
+            "coActionPackageViaFilter"
+        ],
+        "name": "In các loại phiếu hàng loạt",
+        "group_code": "order_multiple",
+        "group_name": "Xử lý hàng loạt",
+        "cate_code": "order_service",
+        "cate_name": "Quản lý đơn hàng"
+    },
+    {
+        "key": "order_list_batch_retry_package_multiple",
+        "router": "",
+        "actions": [
+            "coRetryWarehouseActionMultiPackage",
+            "coRetryWarehousePackageViaFilter",
+            "scGetPackages",
+            "coGetSmeWarehousesFromListPackage",
+            "coGetShippingCarrierFromListPackage"
+        ],
+        "name": "Xử lý tồn hàng loạt",
+        "group_code": "order_multiple",
+        "group_name": "Xử lý hàng loạt",
+        "cate_code": "order_service",
+        "cate_name": "Quản lý đơn hàng"
+    },
+    {
+        "key": "order_list_batch_ready_to_ship_multiple",
+        "router": "",
+        "actions": [
+            "coReadyToShipPackage",
+            "coActionPackageViaFilter",
+            "scGetPackages",
+            "coGetSmeWarehousesFromListPackage",
+            "coGetShippingCarrierFromListPackage",
+            "sme_warehouses"
+        ],
+        "name": "Sẵn sàng giao hàng loạt",
+        "group_code": "order_multiple",
+        "group_name": "Xử lý hàng loạt",
+        "cate_code": "order_service",
+        "cate_name": "Quản lý đơn hàng"
+    },
+    {
+        "key": "order_list_history_view",
+        "router": "/orders/list-history",
+        "action": [
+            "scGetWarehouses",
+            "scGetPackages",
+            "scPackageAggregate",
+            "sc_stores",
+            "op_connector_channels",
+            "sme_warehouses",
+            "coGetShippingCarrierFromListPackage",
+            "coGetPaymentMethodFromListPackage",
+            "scExportOrder",
+            "scExportOrderAggregate"
+        ],
+        "name": "Lịch sử",
+        "group_code": "order_list_history",
+        "group_name": "Lịch sử",
+        "cate_code": "order_service",
+        "cate_name": "Quản lý đơn hàng"
+    },
+    {
+        "key": "order_list_view_reload",
+        "router": "/orders/list",
+        "actions": [
+            "scGetWarehouses",
+            "scGetPackages",
+            "scPackageAggregate",
+            "sc_stores",
+            "op_connector_channels",
+            "listOrderCheckingQuantity",
+            "sme_warehouses",
+            "scGetTrackingLoadOrder",
+            "coGetShippingCarrierFromListPackage",
+            "coGetPaymentMethodFromListPackage",
+            "coReloadOrder"
+        ],
+        "name": "Xem danh sách đơn hàng (Bao gồm cả quyền tải lại đơn hàng)",
+        "group_code": "order_list",
+        "group_name": "Danh sách đơn",
+        "cate_code": "order_service",
+        "cate_name": "Quản lý đơn hàng"
+    },
+    {
+        "key": "order_list_order_export",
+        "router": "/orders/list",
+        "actions": [
+            "sc_stores",
+            "op_connector_channels",
+            "scExportOrderAggregate",
+            "cfGetTemplateExport",
+            "coGetShippingCarrierFromListPackage",
+            "scExportOrder",
+            "co_get_job_tracking_export_order",
+            "scGetJobTrackingExportOrder"
+        ],
+        "name": "Xuất đơn hàng",
+        "group_code": "order_list",
+        "group_name": "Danh sách đơn",
+        "cate_code": "order_service",
+        "cate_name": "Quản lý đơn hàng"
+    },
+    {
+        "key": "order_list_order_prepare",
+        "router": "/orders/list",
+        "actions": ["coPreparePackage", "scGetPackages", "scPackageAggregate"],
+        "name": "Thao tác Chuẩn bị hàng",
+        "group_code": "order_list",
+        "group_name": "Danh sách đơn",
+        "cate_code": "order_service",
+        "cate_name": "Quản lý đơn hàng"
+    },
+    {
+        "key": "order_list_order_ready_to_ship",
+        "router": "/orders/list",
+        "actions": ["coReadyToShipPackage", "scGetPackages"],
+        "name": "Thao tác Sẵn sàng giao",
+        "group_code": "order_list",
+        "group_name": "Danh sách đơn",
+        "cate_code": "order_service",
+        "cate_name": "Quản lý đơn hàng"
+    },
+    {
+        "key": "order_list_order_update_note",
+        "router": "/orders/list",
+        "actions": ["coUpdateOrderNote", "scGetPackages"],
+        "name": "Thêm ghi chú người bán",
+        "group_code": "order_list",
+        "group_name": "Danh sách đơn",
+        "cate_code": "order_service",
+        "cate_name": "Quản lý đơn hàng"
+    },
+    {
+        "key": "order_list_order_print_ticket",
+        "router": "/orders/list",
+        "actions": [
+            "coPrintShipmentPackage",
+            "scGetPackages",
+            "coPrintInvoice"
+        ],
+        "name": "In các loại phiếu",
+        "group_code": "order_list",
+        "group_name": "Danh sách đơn",
+        "cate_code": "order_service",
+        "cate_name": "Quản lý đơn hàng"
+    },
+    {
+        "key": "order_list_after_sale_order",
+        "router": "/orders/list",
+        "actions": [
+            "sme_catalog_inventory_items",
+            "sme_catalog_inventory_items_aggregate",
+            "crmGetChannelCode",
+            "crmGetCustomers",
+            "crmSearchRecipientAddressByCustomer",
+            "saveManualOrder"
+        ],
+        "name": "Tạo đơn sau bán hàng",
+        "group_code": "order_list",
+        "group_name": "Danh sách đơn",
+        "cate_code": "order_service",
+        "cate_name": "Quản lý đơn hàng"
+    },
+    {
+        "key": "order_list_order_cancel",
+        "router": "/orders/list",
+        "actions": [
+            "cancelManualOrder",
+            "scGetPackages",
+            "scPackageAggregate",
+            "coCancelOrder"
+        ],
+        "name": "Huỷ đơn thủ công",
+        "group_code": "order_list",
+        "group_name": "Danh sách đơn",
+        "cate_code": "order_service",
+        "cate_name": "Quản lý đơn hàng"
+    },
+    {
+        "key": "order_list_edit_order",
+        "router": "/orders/list",
+        "actions": [],
+        "name": "Sửa đơn",
+        "group_code": "order_list",
+        "group_name": "Danh sách đơn",
+        "cate_code": "order_service",
+        "cate_name": "Quản lý đơn hàng"
+    },
+    {
+        "key": "order_list_order_ship",
+        "router": "/orders/list",
+        "actions": [
+            "shipPackageManualOrder",
+            "scGetPackages",
+            "scPackageAggregate",
+            "coDeliveryToShippingCarrier",
+            "coConfirmDeliveryPackage"
+        ],
+        "name": "Giao hàng đơn thủ công",
+        "group_code": "order_list",
+        "group_name": "Danh sách đơn",
+        "cate_code": "order_service",
+        "cate_name": "Quản lý đơn hàng"
+    },
+    {
+        "key": "order_list_auto_link",
+        "router": "/orders/list",
+        "actions": ["coAutoLinkOrder", "scGetPackages", "scPackageAggregate"],
+        "name": "Tự động liên kết đơn",
+        "group_code": "order_list",
+        "group_name": "Danh sách đơn",
+        "cate_code": "order_service",
+        "cate_name": "Quản lý đơn hàng"
+    },
+    {
+        "key": "order_list_create_logistic_order",
+        "router": "/orders/list",
+        "actions": ["coCreateLogisticOrder"],
+        "name": "'Đẩy đơn sang ĐVVC",
+        "group_code": "order_list",
+        "group_name": "Danh sách đơn",
+        "cate_code": "order_service",
+        "cate_name": "Quản lý đơn hàng"
+    },
+    {
+        "key": "refund_order_list_view",
+        "router": "/orders/refund-order",
+        "actions": [
+            "scReturnOrderAggregate",
+            "scGetReturnOrders",
+            "sc_stores",
+            "op_connector_channels",
+            "sme_warehouses",
+            "coReloadReturnOrder",
+            "coReloadOrder",
+            "scGetFailDeliveryOrders",
+            "scFailDeliveryOrderAggregate",
+            "sme_catalog_product_variant_aggregate",
+            "sme_catalog_product_variant"
+        ],
+        "name": "Xem danh sách xử lý trả hàng (Bao gồm tải lại)",
+        "group_code": "order_refund",
+        "group_name": "Xử lý trả hàng",
+        "cate_code": "order_service",
+        "cate_name": "Quản lý đơn hàng"
+    },
+    {
+        "key": "refund_order_detail_view",
+        "router": "",
+        "actions": [
+            "findOrderDetail",
+            "sc_stores",
+            "op_connector_channels",
+            "sme_catalog_product_variant",
+            "sme_catalog_product_variant_aggregate",
+            "scGetWarehouses",
+            "sme_warehouses",
+            "detailFinanceOrder",
+            "warehouse_bills",
+            "warehouse_bills_aggregate",
+            "scGetProduct",
+            "sme_catalog_product_variant_by_pk",
+            "sc_product_variant"
+        ],
+        "name": "Xem chi tiết trả hàng",
+        "group_code": "order_refund",
+        "group_name": "Xử lý trả hàng",
+        "cate_code": "order_service",
+        "cate_name": "Quản lý đơn hàng"
+    },
+    {
+        "key": "refund_order_import_warehouse",
+        "router": "",
+        "actions": [
+            "coImportWarehouse",
+            "coUpdateImportNote",
+            "sme_catalog_product_variant",
+            "op_connector_channels",
+            "sc_stores",
+            "coGetReturnOrder",
+            "sme_warehouses",
+            "coMultipleImportWarehouse",
+            "coGetPackage",
+            "coValidateExcelImportWarehouse"
+        ],
+        "name": "Xử lý trả hàng",
+        "group_code": "order_refund",
+        "group_name": "Xử lý trả hàng",
+        "cate_code": "order_service",
+        "cate_name": "Quản lý đơn hàng"
+    },
+    {
+        "key": "order_list_approve_order",
+        "router": "",
+        "actions": ["CoApproveOrder"],
+        "name": "Danh sách đơn",
+        "group_code": "group_order_list",
+        "group_name": "Danh sách đơn",
+        "cate_code": "order_service",
+        "cate_name": "Quản lý đơn hàng"
+    },
+    {
+        "key": "refund_order_export_file",
+        "router": "",
+        "actions": [
+            "scExportReturnOrder",
+            "sc_stores",
+            "op_connector_channels",
+            "scRetryExportOrder",
+            "scGetJobTrackingExportOrder"
+        ],
+        "name": "Xuất file đơn trả hàng",
+        "group_code": "order_refund",
+        "group_name": "Xử lý trả hàng",
+        "cate_code": "order_service",
+        "cate_name": "Quản lý đơn hàng"
+    },
+    {
+        "key": "order_return_list_view",
+        "router": "/orders/return-order",
+        "actions": [
+            "scReturnOrderAggregate",
+            "scGetReturnOrders",
+            "sc_stores",
+            "op_connector_channels",
+            "sme_warehouses",
+            "scGetTrackingLoadOrder",
+            "coReloadReturnOrder"
+        ],
+        "name": "Xem danh sách đơn trả hàng/Hoàn tiền",
+        "group_code": "order_return",
+        "group_name": "Trả hàng/Hoàn tiền",
+        "cate_code": "order_service",
+        "cate_name": "Quản lý đơn hàng"
+    },
+    {
+        "key": "order_return_list_add_note",
+        "router": "",
+        "actions": ["coUpdateReturnOrderReason", "coUpdateImportNote", ""],
+        "name": "Bổ sung nguyên nhân",
+        "group_code": "order_return",
+        "group_name": "Trả hàng/Hoàn tiền",
+        "cate_code": "order_service",
+        "cate_name": "Quản lý đơn hàng"
+    },
+    {
+        "key": "order_return_list_export_order",
+        "router": "",
+        "actions": [
+            "sc_stores",
+            "op_connector_channels",
+            "scExportReturnOrderAggregate",
+            "scExportReturnOrder",
+            "co_get_job_tracking_export_order",
+            "scGetJobTrackingExportOrder"
+        ],
+        "name": "Xuất file trả hàng hoàn tiền",
+        "group_code": "order_return",
+        "group_name": "Trả hàng/Hoàn tiền",
+        "cate_code": "order_service",
+        "cate_name": "Quản lý đơn hàng"
+    },
+    {
+        "key": "order_scan_delivery_view",
+        "router": "/orders/scan-order-delivery",
+        "actions": [
+            "sc_stores",
+            "op_connector_channels",
+            "coGetPackage",
+            "coReadyToShipPackage",
+            "coPrintShipmentPackage",
+            "sme_catalog_product_variant_by_pk"
+        ],
+        "name": "Quét xác nhận đóng gói",
+        "group_code": "order_scan",
+        "group_name": "Quét đơn hàng",
+        "cate_code": "order_service",
+        "cate_name": "Quản lý đơn hàng"
+    },
+    {
+        "key": "order_scan_packing_view",
+        "router": "/orders/scan-order-packing",
+        "actions": [
+            "coGetPackage",
+            "sme_catalog_inventories",
+            "sme_catalog_product_variant_by_pk",
+            "coReadyToShipPackage"
+        ],
+        "name": "Quét đóng gói",
+        "group_code": "order_scan",
+        "group_name": "Quét đơn hàng",
+        "cate_code": "order_service",
+        "cate_name": "Quản lý đơn hàng"
+    },
+    {
+        "key": "order_approved",
+        "router": "/order-sales-person/approved-order",
+        "actions": [
+            "approveManualOrder",
+            "scGetPackages",
+            "scPackageAggregate",
+            "sme_warehouses",
+            "sc_stores",
+            "op_connector_channels",
+            "coGetShippingCarrierFromListPackage",
+            "coGetPaymentMethodFromListPackage",
+            "cancelManualOrder"
+        ],
+        "name": "Duyệt đơn",
+        "group_code": "order_approved",
+        "group_name": "Duyệt đơn",
+        "cate_code": "order_service",
+        "cate_name": "Quản lý đơn hàng"
+    },
+    {
+        "key": "order_pos",
+        "router": "/order-sales-person/create-pos",
+        "actions": [
+            "crmGetProvince",
+            "crmGetDistrict",
+            "sme_warehouses",
+            "sc_stores",
+            "op_connector_channels",
+            "sme_catalog_inventory_items",
+            "sme_catalog_inventory_items_aggregate",
+            "crmSearchRecipientAddressByCustomer"
+        ],
+        "name": "Bán tại điểm ",
+        "group_code": "order_pos",
+        "group_name": "Bán tại điểm",
+        "cate_code": "order_pos",
+        "cate_name": "Bán tại điểm"
+    },
+    {
+        "key": "order_sales_person_list_view",
+        "router": "/order-sales-person/list-order",
+        "actions": [
+            "scGetPackages",
+            "scPackageAggregate",
+            "sme_warehouses",
+            "sc_stores",
+            "op_connector_channels",
+            "coGetShippingCarrierFromListPackage",
+            "coGetPaymentMethodFromListPackage",
+            "cancelManualOrder"
+        ],
+        "name": "Xem danh sách",
+        "group_code": "order_sales_person",
+        "group_name": "Đơn của tôi",
+        "cate_code": "order_service",
+        "cate_name": "Quản lý đơn hàng"
+    },
+    {
+        "key": "order_sales_person_create_manual",
+        "router": "/orders/create-manual",
+        "actions": [
+            "sme_catalog_inventory_items",
+            "sme_catalog_inventory_items_aggregate",
+            "crmGetChannelCode",
+            "crmGetCustomers",
+            "crmSearchRecipientAddressByCustomer",
+            "saveManualOrder"
+        ],
+        "name": "Tạo đơn thủ công",
+        "group_code": "order_sales_person",
+        "group_name": "Đơn của tôi",
+        "cate_code": "order_service",
+        "cate_name": "Quản lý đơn hàng"
+    },
+    {
+        "key": "order_sales_person_export_file",
+        "router": "",
+        "actions": [
+            "scExportOrderAggregate",
+            "coGetShippingCarrierFromListPackage",
+            "sc_stores",
+            "op_connector_channels",
+            "scExportOrder",
+            "scGetJobTrackingExportOrder",
+            "co_get_job_tracking_export_order"
+        ],
+        "name": "Xuất file đơn của tôi",
+        "group_code": "order_sales_person",
+        "group_name": "Đơn của tôi",
+        "cate_code": "order_service",
+        "cate_name": "Quản lý đơn hàng"
+    },
+    {
+        "key": "order_sales_person_order_detail_view",
+        "router": "/order-sales-person/manual/:id",
+        "actions": [
+            "findOrderDetail",
+            "sc_stores",
+            "op_connector_channels",
+            "crmFindCrmCustomerRecipientAddress",
+            "crmFindCustomer",
+            "sme_catalog_inventory_items",
+            "sme_catalog_inventory_items_aggregate"
+        ],
+        "name": "Xem chi tiết đơn của tôi",
+        "group_code": "order_sales_person",
+        "group_name": "Đơn của tôi",
+        "cate_code": "order_service",
+        "cate_name": "Quản lý đơn hàng"
+    },
+    {
+        "key": "order_sales_person_order_cancel",
+        "router": "/orders/create-manual",
+        "actions": ["cancelManualOrder", "scGetPackages", "scPackageAggregate"],
+        "name": "Huỷ đơn",
+        "group_code": "order_sales_person",
+        "group_name": "Đơn của tôi",
+        "cate_code": "order_service",
+        "cate_name": "Quản lý đơn hàng"
+    },
+    {
+        "key": "order_sales_person_order_add_note",
+        "router": "/orders/create-manual",
+        "actions": ["coUpdateOrderNote", "scGetPackages", "scPackageAggregate"],
+        "name": "Thêm ghi chú",
+        "group_code": "order_sales_person",
+        "group_name": "Đơn của tôi",
+        "cate_code": "order_service",
+        "cate_name": "Quản lý đơn hàng"
+    },
+    {
+        "key": "product_list_view",
+        "router": "/products/list",
+        "actions": [
+            "sc_stores",
+            "op_connector_channels",
+            "sme_warehouses",
+            "sme_catalog_product_tags",
+            "sme_catalog_product_aggregate",
+            "sme_catalog_product"
+        ],
+        "name": "Xem danh sách sản phẩm kho",
+        "group_code": "product_list",
+        "group_name": "Danh sách sản phẩm kho",
+        "cate_code": "product_service",
+        "cate_name": "Quản lý kho"
+    },
+    {
+        "key": "product_create_store_product",
+        "router": "/product-stores/new",
+        "actions": [
+            "sc_stores",
+            "op_connector_channels",
+            "sme_catalog_product_by_pk",
+            "ScTags",
+            "sme_warehouses",
+            "sc_sale_channel_categories",
+            "sc_product",
+            "scGetWarehouses",
+            "sme_catalog_photo_frames",
+            "scGetCategorySuggestion",
+            "scCreateProduct",
+            "scProductSyncUpOnly",
+            "scStatisticScProducts",
+            "ScGetSmeProducts",
+            "ScCreateMultipleProduct",
+            "scGetLogisticChannel"
+        ],
+        "name": "Tạo sản phẩm sàn từ sản phẩm kho",
+        "group_code": "product_list",
+        "group_name": "Danh sách sản phẩm kho",
+        "cate_code": "product_service",
+        "cate_name": "Quản lý kho"
+    },
+    {
+        "key": "product_action",
+        "router": "/products/list",
+        "actions": [
+            "sme_catalog_product",
+            "sme_catalog_product_aggregate",
+            "sme_catalog_product_tags",
+            "updateProductTagMulti",
+            "scUpdateMultiProductOriginImageTag",
+            "productUpdateOriginImageTags",
+            "userUpdateProductPrice"
+        ],
+        "name": "Các thao tác sản phẩm kho",
+        "group_code": "product_list",
+        "group_name": "Danh sách sản phẩm kho",
+        "cate_code": "product_service",
+        "cate_name": "Quản lý kho"
+    },
+    {
+        "key": "product_detail",
+        "router": "/products/edit/:id",
+        "actions": [
+            "sc_stores",
+            "op_connector_channels",
+            "sme_warehouses",
+            "sme_catalog_product_tags",
+            "scGetAttributeByCategory",
+            "sme_catalog_inventories",
+            "sme_product_status",
+            "sme_catalog_product_aggregate",
+            "sme_catalog_product_by_pk",
+            "sc_sale_channel_categories",
+            "scGetLogisticChannel",
+            "sme_catalog_category",
+            "sme_catalog_category_aggregate",
+            "sme_catalog_product_variant_aggregate",
+            "sme_catalog_product"
+        ],
+        "name": "Xem chi tiết sản phẩm kho",
+        "group_code": "product_detail",
+        "group_name": "Chi tiết sản phẩm kho",
+        "cate_code": "product_service",
+        "cate_name": "Quản lý kho"
+    },
+    {
+        "key": "product_new",
+        "router": "/products/new",
+        "actions": [
+            "sc_stores",
+            "op_connector_channels",
+            "sme_warehouses",
+            "sme_catalog_product_tags",
+            "scGetAttributeByCategory",
+            "sme_catalog_inventories",
+            "sme_product_status",
+            "sme_catalog_product_aggregate",
+            "sme_catalog_product",
+            "sc_sale_channel_categories",
+            "scGetLogisticChannel",
+            "sme_catalog_category",
+            "sme_catalog_category_aggregate",
+            "sme_catalog_product_variant_aggregate",
+            "productComboCreate",
+            "sme_catalog_product_variant",
+            "productCreate"
+        ],
+        "name": "Thêm sản phẩm kho",
+        "group_code": "product_list",
+        "group_name": "Danh sách sản phẩm kho",
+        "cate_code": "product_service",
+        "cate_name": "Quản lý kho"
+    },
+    {
+        "key": "product_edit",
+        "router": "",
+        "actions": [
+            "productUpdate",
+            "sme_catalog_product",
+            "sme_catalog_product_by_pk"
+        ]
+    },
+    {
+        "key": "product_reserve_detail",
+        "router": "/products/reserve/:id",
+        "actions": [
+            "sc_stores",
+            "op_connector_channels",
+            "sme_warehouses",
+            "warehouse_reserve_ticket_items",
+            "warehouse_reserve_ticket_items_aggregate",
+            "sme_catalog_product_variant",
+            "sme_catalog_product_variant_aggregate",
+            "scGetWarehouseMapping",
+            "scGetProductVariants",
+            "sme_catalog_product_tags"
+        ],
+        "name": "Chi tiết phiếu dự trữ",
+        "group_code": "product_reserve",
+        "group_name": "Dự trữ",
+        "cate_code": "product_service",
+        "cate_name": "Quản lý kho"
+    },
+    {
+        "key": "product_reserve_finish",
+        "router": "/products/reserve/:id",
+        "actions": [
+            "warehouse_reserve_ticket_items",
+            "userFinishReserveTicket"
+        ],
+        "name": "Kết thúc phiếu dự trữ",
+        "group_code": "product_reserve",
+        "group_name": "Dự trữ",
+        "cate_code": "product_service",
+        "cate_name": "Quản lý kho"
+    },
+    {
+        "key": "product_reserve_view",
+        "router": "/products/reserve",
+        "actions": [
+            "sc_stores",
+            "op_connector_channels",
+            "warehouse_reserve_tickets",
+            "warehouse_reserve_tickets_aggregate",
+            "scGetProductVariantLinked",
+            "sme_catalog_product_tags",
+            "sme_warehouses"
+        ],
+        "name": "Danh sách phiếu dự trữ",
+        "group_code": "product_reserve",
+        "group_name": "Dự trữ",
+        "cate_code": "product_service",
+        "cate_name": "Quản lý kho"
+    },
+    {
+        "key": "product_reserve_action",
+        "router": "",
+        "actions": [
+            "delete_warehouse_reserve_tickets",
+            "userReserveRetryByTicket",
+            "warehouse_reserve_ticket_items",
+            "warehouse_reserve_tickets",
+            "warehouse_reserve_tickets_aggregate",
+            "sc_stores",
+            "op_connector_channels",
+            "sme_warehouses",
+            "userCreateReserveTicket",
+            "sme_catalog_product_variant",
+            "sme_catalog_product_variant_aggregate",
+            "scGetWarehouseMapping",
+            "scGetProductVariants",
+            "sme_catalog_product_tags",
+            "userReserveAddItem",
+            "userReserveRemoveItem",
+            "userReserveRetryByVariant"
+        ],
+        "name": "Các thao tác phiếu dự trữ",
+        "group_code": "product_reserve",
+        "group_name": "Dự trữ",
+        "cate_code": "product_service",
+        "cate_name": "Quản lý kho"
+    },
+    {
+        "key": "product_stock_view",
+        "router": "/products/stocks",
+        "actions": [
+            "sme_product_status",
+            "sme_warehouses",
+            "sme_catalog_product_aggregate",
+            "sme_catalog_product_variant_aggregate",
+            "sme_catalog_inventory_items",
+            "sme_catalog_inventory_items_aggregate",
+            "inventorySumValuActual",
+            "warehouse_reserve_ticket_items",
+            "warehouse_reserve_ticket_items_aggregate"
+        ],
+        "name": "Xem danh sách tồn kho",
+        "group_code": "product_reserve",
+        "group_name": "Tồn kho",
+        "cate_code": "product_service",
+        "cate_name": "Quản lý kho"
+    },
+    {
+        "key": "product_stock_detail",
+        "router": "/products/stocks/detail/:id",
+        "actions": [
+            "sme_catalog_inventories",
+            "sc_stores",
+            "op_connector_channels",
+            "sme_catalog_product_tags",
+            "sme_warehouses"
+        ],
+        "name": "Xem chi tiết sản phẩm phân loại",
+        "group_code": "product_reserve",
+        "group_name": "Tồn kho",
+        "cate_code": "product_service",
+        "cate_name": "Quản lý kho"
+    },
+    {
+        "key": "product_stock_update_detail",
+        "router": "",
+        "actions": ["inventoryUpdate"],
+        "name": "Cập nhật chi tiết sản phẩm phân loại",
+        "group_code": "product_reserve",
+        "group_name": "Tồn kho",
+        "cate_code": "product_service",
+        "cate_name": "Quản lý kho"
+    },
+    {
+        "key": "product_stock_export",
+        "router": "",
+        "actions": [
+            "inventorySumProductExport",
+            "sme_warehouses",
+            "sme_product_status",
+            "inventoryCreateExportRequest",
+            "sme_inventory_export_histories",
+            "sc_stores",
+            "op_connector_channels",
+            "sme_catalog_product_tags"
+        ],
+        "name": "Xuất file tồn kho - Lịch sử xuất file",
+        "group_code": "product_reserve",
+        "group_name": "Tồn kho",
+        "cate_code": "product_service",
+        "cate_name": "Quản lý kho"
+    },
+    {
+        "key": "product_stock_warning_update",
+        "router": "",
+        "actions": [
+            "update_sme_catalog_product_variant",
+            "sme_catalog_inventories",
+            "sme_catalog_inventories_aggregate"
+        ],
+        "name": "Cập nhật cảnh báo tồn",
+        "group_code": "product_reserve",
+        "group_name": "Tồn kho",
+        "cate_code": "product_service",
+        "cate_name": "Quản lý kho"
+    },
+    {
+        "key": "product_stock_price_update",
+        "router": "",
+        "actions": [
+            "update_sme_catalog_product_variant_price",
+            "sme_catalog_inventories"
+        ],
+        "name": "Cập nhật giá",
+        "group_code": "product_reserve",
+        "group_name": "Tồn kho",
+        "cate_code": "product_service",
+        "cate_name": "Quản lý kho"
+    },
+    {
+        "key": "product_stock_inventory_update",
+        "router": "",
+        "actions": [
+            "scUpdateManualProductVariantInventory",
+            "sme_catalog_inventory_items"
+        ],
+        "name": "Đẩy tồn",
+        "group_code": "product_reserve",
+        "group_name": "Tồn kho",
+        "cate_code": "product_service",
+        "cate_name": "Quản lý kho"
+    },
+    {
+        "key": "product_print_barcode",
+        "router": "/products/print-barcode",
+        "actions": [
+            "userGenerateBarcodePrint",
+            "userPreviewBarcodePrint",
+            "sme_barcode_print_config"
+        ],
+        "name": "In mã vạch",
+        "group_code": "product_reserve",
+        "group_name": "Tồn kho",
+        "cate_code": "product_service",
+        "cate_name": "Quản lý kho"
+    },
+    {
+        "key": "product_store_list_draft_view",
+        "router": "/product-stores/draf",
+        "actions": [
+            "sc_stores",
+            "op_connector_channels",
+            "sc_sale_channel_categories",
+            "scStatisticScProducts",
+            "ScGetSmeProducts",
+            "sc_store_product_sync"
+        ],
+        "name": "Xem danh sách lưu nháp trên UpS",
+        "group_code": "product_store_list_draft",
+        "group_name": "Lưu nháp trên UpS",
+        "cate_code": "product_store_service",
+        "cate_name": "Quản lý sàn"
+    },
+    {
+        "key": "product_store_draft_detail",
+        "router": "/product-stores/edit/:id",
+        "actions": [
+            "sc_stores",
+            "op_connector_channels",
+            "sme_catalog_product_by_pk",
+            "ScTags",
+            "sme_warehouses",
+            "sc_sale_channel_categories",
+            "sc_product",
+            "scGetWarehouses",
+            "sme_catalog_photo_frames",
+            "scGetCategorySuggestion",
+            "scStatisticScProducts",
+            "ScGetSmeProducts"
+        ],
+        "name": "Xem chi tiết sản phẩm lưu nháp",
+        "group_code": "product_store_draft_detail",
+        "group_name": "Chi tiết sản phẩm lưu nháp",
+        "cate_code": "product_store_service",
+        "cate_name": "Quản lý sàn"
+    },
+    {
+        "key": "product_store_draft_edit",
+        "router": "",
+        "actions": ["scProductSyncUpOnly", "scUpdateProduct"],
+        "name": "Cập nhật sản phẩm lưu nháp",
+        "group_code": "product_store_draft_detail",
+        "group_name": "Chi tiết sản phẩm lưu nháp",
+        "cate_code": "product_store_service",
+        "cate_name": "Quản lý sàn"
+    },
+    {
+        "key": "product_store_list_draft_action",
+        "router": "",
+        "actions": [
+            "ScAddTagsMultipleProduct",
+            "scRemoveProductFrameImages",
+            "ScGetSmeProducts",
+            "sme_catalog_notifications",
+            "scProductRemoveOnStore"
+        ],
+        "name": "Các thao tác thuộc màn lưu nháp",
+        "group_code": "product_store_list_draft",
+        "group_name": "Lưu nháp trên UpS",
+        "cate_code": "product_store_service",
+        "cate_name": "Quản lý sàn"
+    },
+    {
+        "key": "product_store_stock_view",
+        "router": "/product-stores/list-stock-tracking",
+        "actions": [
+            "sc_stores",
+            "op_connector_channels",
+            "sme_warehouses",
+            "scGetJobStockTracking",
+            "ScTags"
+        ],
+        "name": "Lịch sử đẩy tồn",
+        "group_code": "product_store_stock_tracking",
+        "group_name": "Lịch sử đẩy tồn",
+        "cate_code": "product_store_service",
+        "cate_name": "Quản lý sàn"
+    },
+    {
+        "key": "product_store_stock_delete",
+        "router": "",
+        "actions": ["scDeleteJobStockTracking", "scGetJobStockTracking"],
+        "name": "Xóa lịch sử",
+        "group_code": "product_store_stock_tracking",
+        "group_name": "Lịch sử đẩy tồn",
+        "cate_code": "product_store_service",
+        "cate_name": "Quản lý sàn"
+    },
+    {
+        "key": "product_store_view",
+        "router": "/product-stores/list",
+        "actions": [
+            "sc_stores",
+            "op_connector_channels",
+            "sc_sale_channel_categories",
+            "scStatisticScProducts",
+            "ScGetSmeProducts",
+            "sc_store_product_sync",
+            "sme_warehouses",
+            "sme_catalog_product",
+            "sme_catalog_product_aggregate",
+            "mktGetCampaignByVariant",
+            "ScTags",
+            "sme_catalog_photo_frames",
+            "sme_catalog_product_variant_by_pk",
+            "sme_catalog_inventories",
+            "sme_catalog_product_by_pk",
+            "sc_product_variant",
+            "sc_product"
+        ],
+        "name": "Xem danh sách sản phẩm sàn",
+        "group_code": "product_store_list",
+        "group_name": "Xem danh sách sản phẩm sàn",
+        "cate_code": "product_store_service",
+        "cate_name": "Quản lý sàn"
+    },
+    {
+        "key": "product_store_detail",
+        "router": "/product-stores/edit/:id",
+        "actions": [
+            "sc_stores",
+            "op_connector_channels",
+            "sme_catalog_product_by_pk",
+            "ScTags",
+            "sme_warehouses",
+            "sc_sale_channel_categories",
+            "sc_product",
+            "scGetWarehouses",
+            "sme_catalog_photo_frames",
+            "scGetCategorySuggestion",
+            "scStatisticScProducts",
+            "ScGetSmeProducts"
+        ],
+        "name": "Xem chi tiết sản phẩm sàn",
+        "group_code": "product_store_detail",
+        "group_name": "Xem chi tiết sản phẩm sàn",
+        "cate_code": "product_store_service",
+        "cate_name": "Quản lý sàn"
+    },
+    {
+        "key": "product_store_create",
+        "router": "/product-stores/new",
+        "actions": [
+            "sc_stores",
+            "op_connector_channels",
+            "sme_catalog_product_by_pk",
+            "ScTags",
+            "sme_warehouses",
+            "sc_sale_channel_categories",
+            "sc_product",
+            "scGetWarehouses",
+            "sme_catalog_photo_frames",
+            "scGetCategorySuggestion",
+            "scCreateProduct",
+            "scProductSyncUpOnly",
+            "scStatisticScProducts",
+            "ScGetSmeProducts",
+            "ScCreateMultipleProduct",
+            "scGetLogisticChannel"
+        ],
+        "name": "Thêm mới sản phẩm sàn",
+        "group_code": "product_store_create",
+        "group_name": "Thêm mới sản phẩm sàn",
+        "cate_code": "product_store_service",
+        "cate_name": "Quản lý sàn"
+    },
+    {
+        "key": "product_store_edit",
+        "router": "",
+        "actions": [
+            "scProductSyncUpOnly",
+            "scUpdateProduct",
+            "ScGetSmeProducts",
+            "ScTags"
+        ],
+        "name": "Cập nhật sản phẩm sàn",
+        "group_code": "product_store_detail",
+        "group_name": "Cập nhật sản phẩm sàn",
+        "cate_code": "product_store_service",
+        "cate_name": "Quản lý sàn"
+    },
+    {
+        "key": "product_store_clone",
+        "router": "",
+        "actions": [
+            "sc_stores",
+            "op_connector_channels",
+            "scGetTotalProductClone",
+            "scCloneStoreProduct",
+            "ScGetSmeProducts",
+            "sme_catalog_notifications"
+        ],
+        "name": "Sao chép sản phẩm ",
+        "group_code": "product_store_list",
+        "group_name": "Danh sách sản phẩm sàn",
+        "cate_code": "product_store_service",
+        "cate_name": "Quản lý sàn"
+    },
+    {
+        "key": "product_store_remove",
+        "router": "",
+        "actions": [
+            "scProductRemoveOnStore",
+            "ScGetSmeProducts",
+            "scStatisticScProducts"
+        ],
+        "name": "Xóa sản phẩm sàn",
+        "group_code": "product_store_list",
+        "group_name": "Danh sách sản phẩm sàn",
+        "cate_code": "product_store_service",
+        "cate_name": "Quản lý sàn"
+    },
+    {
+        "key": "product_store_action",
+        "router": "",
+        "actions": [
+            "ScAddTagsMultipleProduct",
+            "scProductReLoad",
+            "scRemoveProductFrameImages",
+            "ScGetSmeProducts",
+            "sme_catalog_notifications",
+            "scProductRemoveOnStore"
+        ],
+        "name": "Các thao tác thuộc màn danh sách",
+        "group_code": "product_store_list",
+        "group_name": "Danh sách sản phẩm sàn",
+        "cate_code": "product_store_service",
+        "cate_name": "Quản lý sàn"
+    },
+    {
+        "key": "product_store_create_sme_product",
+        "router": "",
+        "actions": [
+            "scProductSyncDown",
+            "ScGetSmeProducts",
+            "sme_catalog_notifications"
+        ],
+        "name": "Tạo sản phẩm kho từ sàn",
+        "group_code": "product_store_list",
+        "group_name": "Danh sách sản phẩm sàn",
+        "cate_code": "product_store_service",
+        "cate_name": "Quản lý sàn"
+    },
+    {
+        "key": "product_store_connect",
+        "router": "",
+        "actions": [
+            "sc_product",
+            "sme_catalog_product",
+            "scLinkSmeProductToConnector",
+            "scSumProductToAutoLink",
+            "scAutoLinkSmeProduct",
+            "storeChecklistUpdateStatus",
+            "scUnLinkSmeProductToConnector",
+            "scGetProductVariantLinked"
+        ],
+        "name": "Liên kết sản phẩm",
+        "group_code": "product_connect",
+        "group_name": "Liên kết",
+        "cate_code": "product_store_service",
+        "cate_name": "Quản lý sàn"
+    },
+    {
+        "key": "product_store_variant_connect",
+        "router": "",
+        "actions": [
+            "sc_product",
+            "sme_catalog_product_by_pk",
+            "scLinkSmeProductVariantToConnector",
+            "scUnLinkSmeProductVariantToConnector",
+            "sme_catalog_inventories_by_variant",
+            "sme_catalog_inventories"
+        ],
+        "name": "Liên kết hàng hóa",
+        "group_code": "product_connect",
+        "group_name": "Liên kết",
+        "cate_code": "product_store_service",
+        "cate_name": "Quản lý sàn"
+    },
+    {
+        "key": "product_store_connect_view",
+        "router": "/product-stores/connect",
+        "actions": [
+            "sc_stores",
+            "op_connector_channels",
+            "scGetJobAutoLinkSmeProduct",
+            "sc_sale_channel_categories",
+            "scStatisticScProducts",
+            "scStatisticSmeVariants",
+            "ScGetSmeProducts",
+            "sc_product",
+            "sme_catalog_product",
+            "ScTags",
+            "sme_warehouses",
+            "scGetProductVariantLinked"
+        ],
+        "name": "Xem liên kết",
+        "group_code": "product_connect",
+        "group_name": "Liên kết",
+        "cate_code": "product_store_service",
+        "cate_name": "Quản lý sàn"
+    },
+    {
+        "key": "product_store_sync_view",
+        "router": "/product-stores/syncs",
+        "actions": [
+            "sc_stores",
+            "op_connector_channels",
+            "scStatisticUpbaseSmeProducts",
+            "sme_catalog_product_aggregate",
+            "scGetUpbaseSmeProducts",
+            "ScTags",
+            "sme_warehouses"
+        ],
+        "name": "Xem danh sách quản lý",
+        "group_code": "product_store_sync",
+        "group_name": "Quản lý đồng bộ ",
+        "cate_code": "product_store_service",
+        "cate_name": "Quản lý sàn"
+    },
+    {
+        "key": "product_store_sync_up",
+        "router": "",
+        "actions": [
+            "scProductSyncUpOnly",
+            "scGetUpbaseSmeProducts",
+            "scStatisticUpbaseSmeProducts"
+        ],
+        "name": "Đồng bộ",
+        "group_code": "product_store_sync",
+        "group_name": "Quản lý đồng bộ",
+        "cate_code": "product_store_service",
+        "cate_name": "Quản lý sàn"
+    },
+    {
+        "key": "report",
+        "router": "",
+        "actions": [
+            "op_connector_channels",
+            "sc_stores",
+            "report_charts",
+            "report_bars",
+            "report_productSoldScByGMV",
+            "report_productSoldScByQuantity",
+            "report_productSoldSmeByGMV",
+            "report_productSoldSmeByQuantity",
+            "scGetProductVariantAssets",
+            "scGetProductVariants",
+            "sme_catalog_product_variant_by_pk",
+            "cfGetAnalysisFinancePlatformTable",
+            "cfGetAnalysisFinancePlatformChart",
+            "cfExportAnalysisFinancePlatform",
+            "cfGetAnalysisFinanceChart",
+            "cfGetAnalysisFinanceTable",
+            "cfExportAnalysisFinanceOverview",
+            "report_scproduct_improve_cancel_ratio_pagination",
+            "report_scproduct_improve_cancel_ratio",
+            "report_scproduct_improve_GMV_pagination",
+            "report_scproduct_improve_GMV",
+            "report_scproductGMV",
+            "report_scproductQuantity",
+            "report_smeproductGMV",
+            "report_smeproductQuantity",
+            "report_smeproduct_improve_cancel_ratio_pagination",
+            "report_smeproduct_improve_cancel_ratio",
+            "report_smeproduct_improve_GMV_pagination",
+            "report_smeproduct_improve_GMV",
+            "report_customers",
+            "report_customer_area"
+        ],
+        "name": "Phân tích",
+        "group_code": "report",
+        "group_name": "Phân tích",
+        "cate_code": "report",
+        "cate_name": "Phân tích"
+    },
+    {
+        "key": "setting_channel_view",
+        "router": "/setting/channels",
+        "actions": [
+            "sc_store",
+            "scGetTrackingLoadOrder",
+            "sc_stores",
+            "op_connector_channels",
+            "scFindStoreProductSync",
+            "scGetWarehouseMapping",
+            "sme_warehouses",
+            "scSaleAuthorizationUrl"
+        ],
+        "name": "Danh sách quản lý gian hàng",
+        "group_code": "setting_channel_list",
+        "group_name": "Quản lý gian hàng",
+        "cate_code": "setting_service",
+        "cate_name": "Cài đặt"
+    },
+    {
+        "key": "setting_channel_action",
+        "router": "/setting/channels",
+        "actions": [
+            "scCreateStoreChannelOther",
+            "scCheckNameStoreExist",
+            "scSaleAuthorizationUrl",
+            "scSaleAuthorizationCancel",
+            "scSyncCategory",
+            "scProductLoad",
+            "scDisconnectStoreChannelOther",
+            "scOrderLoad",
+            "scLoadReturnOrder",
+            "sc_stores",
+            "op_connector_channels",
+            "sc_sale_channel_categories",
+            "scSyncBrandByCategory",
+            "scGetLastJobTracking",
+            "sc_job_tracking",
+            "scFindTrackingLoadRating",
+            "scReloadRatingComment",
+            "query_sc_stores_basic"
+        ],
+        "name": "Các thao tác trong màn quản lý gian hàng",
+        "group_code": "setting_channel_list",
+        "group_name": "Quản lý gian hàng",
+        "cate_code": "setting_service",
+        "cate_name": "Cài đặt"
+    },
+    {
+        "key": "setting_sync_warehouse_view",
+        "router": "/setting/sync-warehouse",
+        "actions": [
+            "scSaleChannelStoreSummary",
+            "op_connector_channels",
+            "sme_warehouses",
+            "scGetWarehouseMapping",
+            "sc_stores",
+            "scGetProductVariants",
+            "scGetSettingPushInventory"
+        ],
+        "name": "Danh sách xử lý tồn đa kênh",
+        "group_code": "setting_sync_warehouse",
+        "group_name": "Xử lý tồn đa kênh",
+        "cate_code": "setting_service",
+        "cate_name": "Cài đặt"
+    },
+    {
+        "key": "setting_sync_warehouse_action",
+        "router": "/setting/sync-warehouse",
+        "actions": [
+            "sc_stores_warehouse",
+            "scUpdateStore",
+            "scConfigSyncWarehouseStore",
+            "scSaleChannelStoreSummary",
+            "scAddVariantPushInventory",
+            "scGetSettingPushInventory",
+            "scUpdateSettingPushInventory",
+            "scGetWarehouseMapping",
+            "scUpdateWarehouseMapping",
+            "sme_warehouses",
+            "sc_stores"
+        ],
+        "name": "Các thao tác trong màn xử lý tồn đa kênh",
+        "group_code": "setting_sync_warehouse",
+        "group_name": "Xử lý tồn đa kênh",
+        "cate_code": "setting_service",
+        "cate_name": "Cài đặt"
+    },
+    {
+        "key": "setting_finance_view",
+        "router": "/setting/setting-finance",
+        "actions": [
+            "getInvoiceSetting",
+            "getFinanceOrderSetting",
+            "prvListProviderConnected",
+            "cfGetListSettingPercentFee",
+            "sc_stores",
+            "op_connector_channels"
+        ],
+        "name": "Cài đặt tài chính",
+        "group_code": "setting_finance",
+        "group_name": "Cài đặt tài chính",
+        "cate_code": "setting_service",
+        "cate_name": "Cài đặt"
+    },
+    {
+        "key": "setting_finance_action",
+        "router": "/setting/setting-finance",
+        "actions": [
+            "getInvoiceSetting",
+            "loginInvoicePartner",
+            "configInvoiceSetting",
+            "disconnectInvoicePartner",
+            "saveFinanceOrderSetting",
+            "cfCreateOrUpdatePercentFee",
+            "cfGeneratePercentFeeAuto"
+        ],
+        "name": "Cập nhật cài đặt tài chính",
+        "group_code": "setting_finance",
+        "group_name": "Cài đặt tài chính",
+        "cate_code": "setting_service",
+        "cate_name": "Cài đặt"
+    },
+    {
+        "key": "setting_product_status_view",
+        "router": "/setting/setting-product-status",
+        "actions": ["global_product_status", "sme_product_status"],
+        "name": "Cấu hình trạng thái hàng hóa",
+        "group_code": "setting_product_status",
+        "group_name": "Cấu hình trạng thái HH",
+        "cate_code": "setting_service",
+        "cate_name": "Cài đặt"
+    },
+    {
+        "key": "setting_product_status_action",
+        "router": "/setting/setting-product-status",
+        "actions": ["userUpdateProductStatus"],
+        "name": "Cập nhật cấu hình trạng thái hàng hóa",
+        "group_code": "setting_product_status",
+        "group_name": "Cấu hình trạng thái HH",
+        "cate_code": "setting_service",
+        "cate_name": "Cài đặt"
+    },
+    {
+        "key": "setting_third_party_view",
+        "router": "/setting/third-party-connection",
+        "actions": [
+            "prvListCategory",
+            "prvListProvider",
+            "sc_stores",
+            "op_connector_channels",
+            "sc_store",
+            "userGetListProductSyncFullfillment",
+            "userCountProductSyncFullfillment",
+            "prvProviderConnectedDetail"
+        ],
+        "name": "Danh sách kết nối mở rộng",
+        "group_code": "setting_third_party",
+        "group_name": "Kết nối mở rộng",
+        "cate_code": "setting_service",
+        "cate_name": "Cài đặt"
+    },
+    {
+        "key": "setting_third_party_action",
+        "router": "/setting/third-party-connection",
+        "actions": [
+            "prvListProvider",
+            "prvConnectProvider",
+            "prvSaveSettingProviderConnected",
+            "userGetListProductSyncFullfillment",
+            "userCountProductSyncFullfillment",
+            "userSyncAllProductFromFullfillment",
+            "userSyncInventoryFullfillment",
+            "userSyncProductFullfillment"
+        ],
+        "name": "Các thao tác trong màn danh sách kết nối mở rộng",
+        "group_code": "setting_third_party",
+        "group_name": "Kết nối mở rộng",
+        "cate_code": "setting_service",
+        "cate_name": "Cài đặt"
+    },
+    {
+        "key": "warehouse_bill_history_view",
+        "router": "/products/warehouse-bill/history",
+        "actions": [
+            "sme_warehouses",
+            "warehouse_inventory_transactions",
+            "warehouse_inventory_transactions_aggregate",
+            "warehouseInventoryHistories"
+        ],
+        "name": "Xem danh sách thay đổi",
+        "group_code": "warehouse_bill_history",
+        "group_name": "Lịch sử thay đổi tồn",
+        "cate_code": "product_service",
+        "cate_name": "Quản lý kho"
+    },
+    {
+        "key": "warehouse_bill_history_export",
+        "router": "",
+        "actions": [
+            "sme_warehouses",
+            "inventorySumProductChangeActual",
+            "inventoryCreateExportChangeActualRequest",
+            "warehouse_inventory_export_histories",
+            "warehouse_inventory_export_histories_aggregate"
+        ],
+        "name": "Xuất file",
+        "group_code": "warehouse_bill_history",
+        "group_name": "Lịch sử thay đổi tồn",
+        "cate_code": "product_service",
+        "cate_name": "Quản lý kho"
+    },
+    {
+        "key": "warehouse_bill_view",
+        "router": "/products/warehouse-bill/list",
+        "actions": [
+            "sc_stores",
+            "op_connector_channels",
+            "sme_warehouses",
+            "warehouse_bills",
+            "warehouse_bills_aggregate"
+        ],
+        "name": "Danh sách phiếu xuất nhập kho",
+        "group_code": "warehouse_bill",
+        "group_name": "Xuất nhập kho",
+        "cate_code": "product_service",
+        "cate_name": "Quản lý kho"
+    },
+    {
+        "key": "warehouse_bill_create",
+        "router": "/products/warehouse-bill/create",
+        "actions": [
+            "warehouseUserCreateBill",
+            "sc_stores",
+            "op_connector_channels",
+            "sme_warehouses",
+            "warehouse_bills",
+            "warehouse_bills_aggregate",
+            "warehouse_bill_items",
+            "sme_catalog_inventory_items",
+            "warehouseUserAddProduct",
+            "warehouseConfirmBill",
+            "warehousePrint",
+            "delete_warehouse_bills_by_pk",
+            "warehouseUserUpdateBill"
+        ],
+        "name": "Tạo phiếu xuất nhập kho",
+        "group_code": "warehouse_bill",
+        "group_name": "Xuất nhập kho",
+        "cate_code": "product_service",
+        "cate_name": "Quản lý kho"
+    },
+    {
+        "key": "warehouse_bill_approve",
+        "router": "",
+        "actions": ["warehouse_bills_by_pk", "warehouseUserUpdateBill"],
+        "name": "Duyệt phiếu xuất nhập kho",
+        "group_code": "warehouse_bill",
+        "group_name": "Xuất nhập kho",
+        "cate_code": "product_service",
+        "cate_name": "Quản lý kho"
+    },
+    {
+        "key": "warehouse_bill_detail",
+        "router": "",
+        "actions": [
+            "sme_warehouses",
+            "warehouse_bills_by_pk",
+            "sme_catalog_inventory_items",
+            "sme_catalog_inventory_items_aggregate",
+            "warehouse_bill_items",
+            "warehouse_bill_items_aggregate"
+        ],
+        "name": "Chi tiết phiếu xuất nhập kho",
+        "group_code": "warehouse_bill",
+        "group_name": "Xuất nhập kho",
+        "cate_code": "product_service",
+        "cate_name": "Quản lý kho"
+    },
+    {
+        "key": "warehouse_view",
+        "router": "/products/warehouselist",
+        "actions": [
+            "sme_warehouses",
+            "userSetDefaultWarehouse",
+            "sc_stores",
+            "op_connector_channels",
+            "sme_catalog_product_tags"
+        ],
+        "name": "Xem danh sách kho",
+        "group_code": "warehouse_list",
+        "group_name": "Danh sách kho",
+        "cate_code": "product_service",
+        "cate_name": "Quản lý kho"
+    },
+    {
+        "key": "warehouse_action",
+        "router": "",
+        "actions": [
+            "userCreateWarehouse",
+            "prvListProvider",
+            "userGetListWarehouseFullfillment",
+            "sme_warehouses_aggregate",
+            "userUpdateWarehouse"
+        ],
+        "name": "Thêm/Cập nhật danh sách kho",
+        "group_code": "warehouse_list",
+        "group_name": "Danh sách kho",
+        "cate_code": "product_service",
+        "cate_name": "Quản lý kho"
+    },
+    {
+        "key": "warehouse_category_view",
+        "router": "/products/warehouse-bill/product-categories",
+        "actions": ["sme_catalog_category", "sme_catalog_category_aggregate"],
+        "name": "Xem danh mục sản phẩm",
+        "group_code": "warehouse_category",
+        "group_name": "Danh mục sản phẩm kho",
+        "cate_code": "product_service",
+        "cate_name": "Quản lý kho"
+    },
+    {
+        "key": "warehouse_category_action",
+        "router": "",
+        "actions": [
+            "update_sme_catalog_category",
+            "insert_sme_catalog_category_one",
+            "query_sme_catalog_category_aggregate",
+            "sme_catalog_category",
+            "userDeleteCatalogCategory"
+        ],
+        "name": "Thêm/Cập nhật/Xóa danh mục sản phẩm",
+        "group_code": "warehouse_category",
+        "group_name": "Danh mục sản phẩm kho",
+        "cate_code": "product_service",
+        "cate_name": "Quản lý kho"
+    }
+]

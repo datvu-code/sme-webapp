@@ -1,0 +1,28 @@
+/* Đồng bộ width header/body để hết lệch cột (rc-table tách 2 bảng khi sticky + scroll) */
+.fullfillment-detail-table-wrapper .rc-table table {
+  width: 1600px !important;
+  min-width: 1600px !important;
+  table-layout: fixed !important;
+}
+
+.fullfillment-detail-table-wrapper .rc-table thead th,
+.fullfillment-detail-table-wrapper .rc-table tbody td {
+  box-sizing: border-box !important;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.fullfillment-detail-table-wrapper .rc-table thead th {
+  padding: 16px !important;
+}
+
+.fullfillment-detail-table tbody td,
+.fullfillment-detail-table tfoot td,
+.fullfillment-detail-table .rc-table-summary td {
+  font-size: 14px;
+}
+
+.fullfillment-detail-table tfoot td,
+.fullfillment-detail-table .rc-table-summary td {
+  padding: 16px !important;
+}

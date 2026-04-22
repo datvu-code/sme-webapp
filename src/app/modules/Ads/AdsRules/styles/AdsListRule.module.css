@@ -1,0 +1,66 @@
+/* Style filter */
+.ads-list-rule-filter {
+  margin-bottom: 20px;
+}
+
+.input-search-rule {
+    height: 38px;
+    border-radius: 0 4px 4px 0;
+    padding-left: 50px;
+    border: 1px solid #cccccc;
+    border-left: none;
+
+    &:hover {
+        border: 1px solid #b3b3b3;
+    }
+
+    &:focus {
+        border-radius: 4px;
+        border: 2px solid #2684ff;
+    }
+}
+
+.custom-select-order {
+    .css-yk16xz-control {
+        border: 1px solid #a32020;
+        border-radius: 4px 0 0 4px;
+        border-right: none;
+    }
+}
+
+/* Style list rule */
+.campaign-id {
+    width: 150px;
+    font-size: 12px;
+    color: #b3b3b3;
+}
+
+.info-store {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.container {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.tag {
+  padding: 4px 8px;
+  border-radius: 16px;
+  font-size: 12px;
+  line-height: 18px;
+  background-color: #f0f0f0;
+  color: #424242;
+  font-weight: 500;
+  font-style: italic;
+}
+
+.switch-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}

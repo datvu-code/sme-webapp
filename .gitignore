@@ -1,0 +1,23 @@
+# Don't check auto-generated stuff into git
+coverage
+build
+node_modules
+stats.json
+
+# Cruft
+.DS_Store
+npm-debug.log
+.idea
+.awcache
+.env
+# package-lock.json
+
+./src/version.json
+version.txt
+package-lock.json
+
+/.agents
+/.agent
+/.gemini
+/.cursor
+/.github

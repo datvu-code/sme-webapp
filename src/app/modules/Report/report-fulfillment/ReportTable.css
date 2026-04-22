@@ -1,0 +1,41 @@
+/* Wrapper: đồng bộ width header/body và font 14px cho bảng + pagination */
+.report-fulfillment-table-wrapper .rc-table table {
+  width: 1470px !important;
+  min-width: 1470px !important;
+  table-layout: fixed !important;
+}
+
+.report-fulfillment-table-wrapper .rc-table thead th,
+.report-fulfillment-table-wrapper .rc-table tbody td,
+.report-fulfillment-table-wrapper .rc-table tfoot td,
+.report-fulfillment-table-wrapper .rc-table .rc-table-summary td {
+  font-size: 14px !important;
+  box-sizing: border-box !important;
+}
+
+.report-fulfillment-table-wrapper .rc-table thead th {
+  min-width: 0;
+  overflow: hidden;
+  padding: 16px !important;
+}
+
+.report-fulfillment-table-wrapper .rc-table tbody td {
+  min-width: 0;
+  overflow: hidden;
+  padding: 16px !important;
+}
+
+.report-fulfillment-table-wrapper .rc-table tfoot td,
+.report-fulfillment-table-wrapper .rc-table .rc-table-summary td {
+  padding: 16px !important;
+}
+
+/* Pagination bên dưới bảng: font 14px */
+.report-fulfillment-table-wrapper > div > div:last-child {
+  font-size: 14px !important;
+}
+
+.report-fulfillment-table-wrapper > div > div:last-child select,
+.report-fulfillment-table-wrapper > div > div:last-child button {
+  font-size: 14px !important;
+}

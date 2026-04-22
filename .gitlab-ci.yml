@@ -1,0 +1,187 @@
+stages:
+  - image-build-and-push
+  - upload-dist-to-s3
+  - invalidate-cloudfront
+
+include:
+  - project: sre/cicd-templates
+    file: steps/build-ecr-v3.yaml
+    ref: main
+  - project: sre/cicd-templates
+    file: steps/docker-to-s3.yaml
+    ref: main
+  - project: sre/cicd-templates
+    file: steps/invalidate-cloudfront.yaml
+    ref: main  
+
+build-staging:
+  extends: .image-build-and-push-v3
+  tags:
+    - upbase-prod-default
+  stage: image-build-and-push
+  variables:
+    DOCKER_IMAGE_NAME: upbase/sme-webapp
+    BUILD_ARGS_REACT_APP_MODE: STAG
+    BUILD_ARGS_REACT_APP_CHAT_ENDPOINT: https://chat.staging.upbase.asia
+    BUILD_ARGS_REACT_APP_CAPTCHA_KEY: 6Ldj87cqAAAAABqePjXx_gqS8BwsAbATdntufd7G
+    BUILD_ARGS_REACT_APP_URL_FILE_UPLOAD_VIDEO: https://ulti.staging.upbase.asia/files/generate-url-upload
+    BUILD_ARGS_REACT_APP_GRAPHQL_ENDPOINT: https://api.staging.upbase.asia/v1/graphql
+    BUILD_ARGS_REACT_APP_GRAPHQL_WS_ENDPOINT: wss://api.staging.upbase.asia/v1/graphql
+    BUILD_ARGS_REACT_APP_URL_FILE_UPLOAD: https://ulti.staging.upbase.asia/files/upload
+    BUILD_ARGS_REACT_APP_URL_NEWS: https://cms.upbase.asia/ghost/api/v4/content/posts/?key=c31810de2216339c539c90a09a&filter=tag:tieu-diem
+    BUILD_ARGS_REACT_APP_URL_MERGE_FRAME_PHOTO: https://ulti.staging.upbase.asia/files/composite-image
+    BUILD_ARGS_REACT_APP_URL_MERGE_FRAME_DYNAMIC_PHOTO: https://ulti.staging.upbase.asia/files/composite-image-dynamic
+    BUILD_ARGS_REACT_APP_GA_ID: G-FP9RGQBQ8Q
+    BUILD_ARGS_REACT_APP_SENTRY_URL: https://28385b77aaa44b669e4df21291796569@o4504169513680896.ingest.sentry.io/4504169514795008
+    BUILD_ARGS_REACT_APP_SEMANTIC_ENDPOINT: 'https://semantic.staging.upbase.asia/cubejs-api/v1'
+    BUILD_ARGS_REACT_APP_VERSION: v.$CI_COMMIT_SHORT_SHA
+  only:
+    refs:
+      - main
+      - master
+
+stag-upload-dist-to-s3:
+  extends: .upload-from-image-to-s3
+  stage: upload-dist-to-s3
+  tags:
+  - upbase-prod-default
+  variables:
+    S3_ACL: public-read
+    FOLDER_MAPPINGS: |
+      /app/build:s3://upbase-webapp
+  only:
+    refs:
+    - main
+    - master
+    - feature/ci-cd-test
+  needs:
+  - job: build-staging
+    artifacts: true
+
+stag-invalidate-cloudfront:
+  extends: .invalidate-cloudfront
+  stage: invalidate-cloudfront
+  tags:
+  - upbase-prod-default
+  variables:
+    ROLE_ARN: CloudfrontCacheInvalidation
+    DISTRIBUTION_ID: E1MUH3BE6NU6ZA
+    INVALIDATION_PATHS: |
+      /index.html
+      /media/logos/login-screen.json
+  only:
+    refs:
+    - main
+    - master
+
+build-production:
+  extends: .image-build-and-push-v3
+  tags:
+    - upbase-prod-default
+  stage: image-build-and-push
+  variables:
+    DOCKER_IMAGE_NAME: upbase/sme-webapp
+    BUILD_ARGS_REACT_APP_MODE: PROD
+    BUILD_ARGS_SKIP_PREFLIGHT_CHECK: true
+    BUILD_ARGS_REACT_APP_CHAT_ENDPOINT: "https://chat.upbase.asia"
+    BUILD_ARGS_REACT_APP_CAPTCHA_KEY: "6LdY-LcqAAAAADCeNGNs9X9feKC93Hn6PnhoH_D0"
+    BUILD_ARGS_REACT_APP_GRAPHQL_ENDPOINT: "https://api.upbase.asia/v1/graphql"
+    BUILD_ARGS_REACT_APP_URL_FILE_UPLOAD_VIDEO: "https://util.upbase.asia/files/generate-url-upload"
+    BUILD_ARGS_REACT_APP_GRAPHQL_WS_ENDPOINT: "wss://api.upbase.asia/v1/graphql"
+    BUILD_ARGS_REACT_APP_URL_FILE_UPLOAD: "https://util.upbase.asia/files/upload"
+    BUILD_ARGS_REACT_APP_URL_NEWS: "https://cms.upbase.asia/ghost/api/v4/content/posts/?key=c31810de2216339c539c90a09a&filter=tag:tieu-diem"
+    BUILD_ARGS_REACT_APP_URL_MERGE_FRAME_PHOTO: "https://util.upbase.asia/files/composite-image"
+    BUILD_ARGS_REACT_APP_URL_MERGE_FRAME_DYNAMIC_PHOTO: "https://util.upbase.asia/files/composite-image-dynamic"
+    BUILD_ARGS_REACT_APP_VERSION: "v.$CI_COMMIT_SHORT_SHA"
+    BUILD_ARGS_REACT_APP_GA_ID: G-6TW5DKKZDF
+    BUILD_ARGS_REACT_APP_SEMANTIC_ENDPOINT: 'https://semantic.staging.upbase.asia/cubejs-api/v1'
+    BUILD_ARGS_REACT_APP_SENTRY_URL: "https://710e538efc0b4ceb9c4cacc4cb54f9a1@o4504169513680896.ingest.sentry.io/4504248631623680"
+  only:
+    refs:
+      - prod
+
+prod-upload-dist-to-s3:
+  extends: .upload-from-image-to-s3
+  stage: upload-dist-to-s3
+  tags:
+  - upbase-prod-default
+  variables:
+    S3_ACL: public-read
+    FOLDER_MAPPINGS: |
+      /app/build:s3://prod-webapp
+  only:
+    refs:
+    - prod
+  needs:
+  - job: build-production
+    artifacts: true
+
+prod-invalidate-cloudfront:
+  extends: .invalidate-cloudfront
+  stage: invalidate-cloudfront
+  tags:
+  - upbase-prod-default
+  variables:
+    ROLE_ARN: CloudfrontCacheInvalidation
+    DISTRIBUTION_ID: EC84CIL2FMM16
+    INVALIDATION_PATHS: |
+      /index.html
+      /media/logos/login-screen.json
+  only:
+    refs:
+    - prod
+
+build-staging-demo:
+  extends: .image-build-and-push-v3
+  tags:
+    - upbase-prod-default
+  stage: image-build-and-push
+  variables:
+    DOCKER_IMAGE_NAME: upbase/sme-webapp-demo
+    BUILD_ARGS_REACT_APP_MODE: STAG
+    BUILD_ARGS_REACT_APP_CHAT_ENDPOINT: https://chat.staging.upbase.asia
+    BUILD_ARGS_REACT_APP_CAPTCHA_KEY: 6Ldj87cqAAAAABqePjXx_gqS8BwsAbATdntufd7G
+    BUILD_ARGS_REACT_APP_URL_FILE_UPLOAD_VIDEO: https://ulti.staging.upbase.asia/files/generate-url-upload
+    BUILD_ARGS_REACT_APP_GRAPHQL_ENDPOINT: https://api.staging.upbase.asia/v1/graphql
+    BUILD_ARGS_REACT_APP_GRAPHQL_WS_ENDPOINT: wss://api.staging.upbase.asia/v1/graphql
+    BUILD_ARGS_REACT_APP_URL_FILE_UPLOAD: https://ulti.staging.upbase.asia/files/upload
+    BUILD_ARGS_REACT_APP_URL_NEWS: https://cms.upbase.asia/ghost/api/v4/content/posts/?key=c31810de2216339c539c90a09a&filter=tag:tieu-diem
+    BUILD_ARGS_REACT_APP_URL_MERGE_FRAME_PHOTO: https://ulti.staging.upbase.asia/files/composite-image
+    BUILD_ARGS_REACT_APP_URL_MERGE_FRAME_DYNAMIC_PHOTO: https://ulti.staging.upbase.asia/files/composite-image-dynamic
+    BUILD_ARGS_REACT_APP_GA_ID: G-J98EZWHE1H
+    BUILD_ARGS_REACT_APP_SENTRY_URL: https://28385b77aaa44b669e4df21291796569@o4504169513680896.ingest.sentry.io/4504169514795008
+    BUILD_ARGS_REACT_APP_SEMANTIC_ENDPOINT: 'https://semantic.staging.upbase.asia/cubejs-api/v1'
+    BUILD_ARGS_REACT_APP_VERSION: v.$CI_COMMIT_SHORT_SHA
+  only:
+    refs:
+      - beta
+
+stag-demo-upload-dist-to-s3:
+  extends: .upload-from-image-to-s3
+  stage: upload-dist-to-s3
+  tags:
+  - upbase-prod-default
+  variables:
+    S3_ACL: public-read
+    FOLDER_MAPPINGS: |
+      /app/build:s3://upbase-sme-webapp-demo
+  only:
+    refs:
+    - beta
+  needs:
+  - job: build-staging-demo
+    artifacts: true
+
+stag-demo-invalidate-cloudfront:
+  extends: .invalidate-cloudfront
+  stage: invalidate-cloudfront
+  tags:
+  - upbase-prod-default
+  variables:
+    ROLE_ARN: CloudfrontCacheInvalidation
+    DISTRIBUTION_ID: E3MLGSOPOW4BMI
+    INVALIDATION_PATHS: |
+      /index.html
+  only:
+    refs:
+    - beta

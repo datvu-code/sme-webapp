@@ -1,0 +1,15 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Override Preflight: keep max-width, remove height: auto so img/video don't stretch in layout */
+@layer base {
+  img {
+    display: inline-block;
+    vertical-align: middle;
+    height: revert-layer;
+  }
+  svg {
+    display: inline-block;
+  }
+}

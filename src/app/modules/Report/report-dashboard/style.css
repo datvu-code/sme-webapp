@@ -1,0 +1,231 @@
+/* Report dashboard filter row — shared by ReportDashboardFilter & DashboardFilter */
+
+.rpt-dashboard-filter-row {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr)) max-content;
+	align-items: start;
+	gap: 0.75rem;
+	margin: 0;
+}
+
+.rpt-dashboard-filter-card {
+	overflow: visible;
+}
+
+.rpt-dashboard-filter-card-body {
+	padding: 1rem !important;
+}
+
+.rpt-dashboard-filter-row > * {
+	min-width: 0;
+}
+
+.rpt-dashboard-filter-field {
+	display: flex;
+	flex-direction: column;
+	align-items: stretch;
+	gap: 0.25rem;
+}
+
+.rpt-dashboard-filter-field > label {
+	white-space: normal;
+	flex-shrink: 0;
+	width: auto;
+	min-width: 0;
+	line-height: 1.2;
+}
+
+.rpt-dashboard-filter-field > .rpt-dashboard-filter-control {
+	flex: 1 1 auto;
+	min-width: 0;
+	width: 100%;
+}
+
+.rpt-dashboard-filter-row > .rpt-df-a {
+	grid-column: 1 / 2;
+	width: 100%;
+	max-width: 100%;
+	min-width: 0;
+}
+
+.rpt-dashboard-filter-row > .rpt-df-b {
+	grid-column: 2 / 3;
+	width: 100%;
+	max-width: 100%;
+	min-width: 0;
+}
+
+.rpt-dashboard-filter-row > .rpt-df-c {
+	grid-column: 3 / 4;
+	width: 100%;
+	max-width: 100%;
+	min-width: 0;
+}
+
+.rpt-dashboard-filter-row > .rpt-df-d {
+	grid-column: 4 / 5;
+	width: auto;
+	max-width: none;
+	min-width: 0;
+}
+
+.rpt-dashboard-filter-row > .rpt-df-c .rpt-dashboard-filter-control {
+	flex: 1 1;
+	min-width: 0;
+	max-width: 100%;
+}
+
+.rpt-dashboard-filter-row > .rpt-df-d .rpt-dashboard-filter-field {
+	height: 100%;
+	justify-content: flex-end;
+}
+
+.rpt-dashboard-filter-row > .rpt-df-d .rpt-dashboard-filter-control {
+	width: auto;
+}
+
+@media (max-width: 991.98px) {
+	.rpt-dashboard-filter-row {
+		grid-template-columns: 1fr;
+	}
+
+	.rpt-dashboard-filter-row > .rpt-df-a,
+	.rpt-dashboard-filter-row > .rpt-df-b,
+	.rpt-dashboard-filter-row > .rpt-df-c,
+	.rpt-dashboard-filter-row > .rpt-df-d {
+		grid-column: auto;
+	}
+}
+
+.rpt-report-label-sm {
+	font-size: 12px !important;
+}
+
+.rpt-report-action-btn {
+	font-size: 12px !important;
+}
+
+/* ReportDashboardFilter: bỏ caret ::after mặc định của Bootstrap dropdown-toggle */
+.rpt-report-dashboard-actions-toggle.dropdown-toggle::after {
+	display: none !important;
+	margin-left: 0 !important;
+	vertical-align: unset !important;
+	border: none !important;
+	content: none !important;
+}
+
+.rpt-report-datepicker-sm .rs-picker-toggle-value,
+.rpt-report-datepicker-sm .rs-picker-toggle-placeholder,
+.rpt-report-datepicker-sm .rs-picker-toggle-text,
+.rpt-report-datepicker-sm .rs-input {
+	font-size: 12px !important;
+}
+
+.rpt-report-datepicker-sm .rs-picker-daterange-predefined .rs-btn {
+	font-size: 12px !important;
+}
+
+/* Popup date range: RSuite chỉ dùng box-shadow làm khung; mé trái dễ “mất” khi sát viewport / overflow — thêm border rõ ràng */
+.rpt-report-datepicker-menu.rs-picker-popup,
+.dashboard-widget-time-picker-menu.rs-picker-popup {
+	border: 1px solid #e5e5ea;
+	border: 1px solid var(--rs-border-primary, #e5e5ea);
+}
+
+/*
+ * RSuite DateRangePicker: Stack mặc định alignItems: flex-start → cột preset chỉ cao bằng nội dung,
+ * border-right giữa preset và lịch không chạy xuống hết. Kéo stretch + scroll trong cột.
+ */
+.rpt-report-datepicker-menu .rs-picker-daterange-panel > .rs-stack,
+.dashboard-widget-time-picker-menu .rs-picker-daterange-panel > .rs-stack {
+	align-items: stretch !important;
+}
+
+.rpt-report-datepicker-menu .rs-picker-daterange-predefined,
+.dashboard-widget-time-picker-menu .rs-picker-daterange-predefined {
+	align-self: stretch;
+	display: flex;
+	flex-direction: column;
+	min-height: 0;
+	max-height: 70vh;
+	overflow-y: auto;
+}
+
+/* Widget library (edit): expand / collapse panel */
+.rpt-widget-config-expand-wrap {
+	display: grid;
+	grid-template-rows: 0fr;
+	overflow: hidden;
+	transition: grid-template-rows 0.32s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.rpt-widget-config-expand-wrap.is-open {
+	grid-template-rows: 1fr;
+}
+
+.rpt-widget-config-expand-wrap:not(.is-open) {
+	pointer-events: none;
+}
+
+.rpt-widget-config-expand-inner {
+	min-height: 0;
+	overflow: hidden;
+	opacity: 1;
+	transition: opacity 0.22s ease;
+}
+
+.rpt-widget-config-expand-wrap:not(.is-open) .rpt-widget-config-expand-inner {
+	opacity: 0;
+}
+
+/* Widget library (edit): icons + motion */
+.rpt-widget-config-row {
+	transition: background 0.12s ease, box-shadow 0.12s ease, transform 0.12s ease;
+}
+
+.rpt-widget-config-icon-wrap {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	flex-shrink: 0;
+	transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes rpt-widget-config-item-in {
+	from {
+		opacity: 0;
+		transform: translateY(6px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+.rpt-widget-config-item {
+	animation: rpt-widget-config-item-in 0.26s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.rpt-widget-config-row:hover .rpt-widget-config-icon-wrap {
+	transform: scale(1.05);
+}
+
+.rpt-widget-config-group-chevron {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	transition: transform 0.14s cubic-bezier(0.4, 0, 0.2, 1);
+	color: #6b7280;
+}
+
+.rpt-widget-config-group-chevron.is-collapsed {
+	transform: rotate(-90deg);
+}
+
+.rpt-widget-config-plus {
+	transition: transform 0.12s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.12s ease;
+}
+
+.rpt-widget-config-row:hover .rpt-widget-config-plus {
+	transform: rotate(90deg) scale(1.12);
+}

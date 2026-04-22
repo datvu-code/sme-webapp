@@ -1,0 +1,8 @@
+version: "3.6"
+services:
+  sme-webapp:
+    build: ./
+    restart: always
+    ports:
+      - "3080:80"
+      # - "3080:3000"

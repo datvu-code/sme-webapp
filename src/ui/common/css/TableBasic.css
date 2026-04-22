@@ -1,0 +1,125 @@
+.table-basic {
+  line-height: 19px;
+  border-radius: 0 0 8px 8px;
+}
+
+/* Remove all rc-table default red/orange borders (they use border: 1px solid red) */
+.table-basic .rc-table-content,
+.table-basic .rc-table-header,
+.table-basic .rc-table-body,
+.table-basic .rc-table-body::after {
+  border: none !important;
+}
+.table-basic.rc-table th,
+.table-basic.rc-table td,
+.table-basic .rc-table th,
+.table-basic .rc-table td {
+  border-color: transparent !important;
+  border-style: solid;
+}
+/* Remove vertical line / shadow next to fixed columns (rc-table uses ::after for separator) */
+.table-basic .rc-table-cell-fix-left-last::after,
+.table-basic .rc-table-cell-fix-right-first::after,
+.table-basic .rc-table-cell-fix-left-first::after,
+.table-basic .rc-table-cell-fix-right-last::after,
+.table-basic .rc-table-fixed-column .rc-table-body::after {
+  border: none !important;
+  box-shadow: none !important;
+}
+
+.table-basic thead th,
+.table-basic tbody td {
+  text-align: left;
+}
+
+.table-basic thead th {
+  padding: 16px !important;
+  font-size: 14px !important;
+  font-weight: 600;
+  color: #000000A6;
+  border-left: none !important;
+  border-right: none !important;
+  border-top: none !important;
+  background-color: #f9f9f9;
+}
+
+.table-basic-header-round .table-basic thead th:first-child {
+  border-top-left-radius: var(--table-basic-header-radius, 0);
+}
+
+.table-basic-header-round .table-basic thead th:last-child {
+  border-top-right-radius: var(--table-basic-header-radius, 0);
+}
+
+.table-basic tbody td, 
+.table-basic tfoot td  {
+  font-size: 14px;
+  border-left: none !important;
+  border-right: none !important;
+  padding: 16px !important;
+}
+
+/* .table-basic thead {
+  border-bottom: 1px solid rgb(243, 246, 249);
+} */
+
+.table-basic tbody tr {
+  border-bottom: 1px solid rgb(243, 246, 249);
+}
+
+.table-basic tbody .rc-table-measure-row {
+  display: none !important;
+}
+
+.table-basic tbody tr:last-child {
+  border-bottom: none !important;
+}
+
+.table-basic tbody tr:last-child td:first-child {
+  border-bottom-left-radius: 8px;
+}
+
+.table-basic tbody tr:last-child td:last-child {
+  border-bottom-right-radius: 8px;
+}
+
+.table-basic thead {
+  z-index: 1;
+}
+
+/* When sticky header is on, outer wrapper must not create a scroll containing block so header sticks to viewport on vertical scroll. */
+.table-basic-sticky-header {
+  overflow: visible;
+}
+
+.table-basic-sticky-header .rc-table-body {
+  overflow: auto;
+}
+/* Ensure fixed-column section headers are visible and aligned (same background as main header) */
+.table-basic .rc-table-header table thead th,
+.table-basic .rc-table-content table thead th {
+  background-color: #f9f9f9 !important;
+  font-size: 14px !important;
+}
+
+/* Fixed (sticky) columns: ensure background and z-index so content does not show through when scrolling. */
+.table-basic .rc-table-cell-fix-left,
+.table-basic .rc-table-cell-fix-right {
+  position: sticky !important;
+  z-index: 1;
+  background: #fff;
+}
+
+.table-basic thead .rc-table-cell-fix-left,
+.table-basic thead .rc-table-cell-fix-right {
+  z-index: 2;
+  background: #f9f9f9;
+}
+
+.table-basic .rc-table-cell.rc-table-cell-row-hover {
+  background-color: #FAFAFA;
+}
+
+.table-basic .rc-table-summary {
+  border: none;
+}
